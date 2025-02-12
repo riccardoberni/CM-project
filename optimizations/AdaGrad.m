@@ -1,3 +1,4 @@
+%prove fatte con GPT
 function W2 = AdaGrad(X, Y, W1, lambda_reg, eta, delta, max_iter, tol)
     % AdaGrad con matrici complete per ottimizzare W2 in un Extreme Learning Machine (ELM)
     % con regolarizzazione L1.

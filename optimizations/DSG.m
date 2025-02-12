@@ -1,4 +1,4 @@
-
+%prove fatte con GPT
 
 function W2 = DSG(X, Y, W1, lambda_reg, alpha, max_iter, tol, step_size)
     % Metodo del sottogradiente deflesso per ottimizzare W2 in un Extreme Learning Machine (ELM)

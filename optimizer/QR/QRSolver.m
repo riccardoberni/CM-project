@@ -14,9 +14,9 @@ classdef QRSolver < Optimizer
       obj.lambda = lambda;
     end
 
-    function X = optimize(obj, Y, A)
+    function X = optimize(obj, A, Y)
       [~, n] = size(A);
-      Yhat = [Y; zeros(n, 1)];
+      Yhat = [Y; zeros(n, 3)];
       Ahat = [A; sqrt(obj.lambda)*eye(n)];
       [Q, R] = qr_factorization(Ahat);
       X = R\(Q'*Yhat);

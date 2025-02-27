@@ -1,0 +1,9 @@
+[X, Y, testX, testY] = load_cup('datasets/ml-cup/ML-CUP24-TR.csv');
+
+% Net params
+inputSize = size(X, 2);
+numUnits = 100;
+outputSize = size(Y, 2);
+
+optimizer = QRSolver(0.01);
+net = ELM()

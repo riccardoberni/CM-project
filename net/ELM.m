@@ -26,7 +26,7 @@ classdef ELM
           W2: output layer (of dim numUnits x outputSize)
       %}
       
-      obj.W1 = randn(inputSize, numUnits);
+      obj.W1 = rand(inputSize, numUnits);
       obj.W2 = zeros(numUnits, outputSize);
       obj.actFunc = actFunc;
       obj.optim = optim;
@@ -39,7 +39,7 @@ classdef ELM
 
     function Y = predict(obj, X)
       H = obj.input2hidden(X);
-      Y = obj.W2*H;
+      Y = H*obj.W2;
     end
 
   end
@@ -47,7 +47,7 @@ classdef ELM
   methods (Access=private)
 
     function H = input2hidden(obj, X)
-      H = obj.actFunc(obj.W1*X);
+      H = obj.actFunc.func(X*obj.W1);
     end
 
   end

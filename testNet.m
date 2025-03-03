@@ -10,7 +10,8 @@ inputSize = size(X, 2);
 numUnits = 100;
 outputSize = size(Y, 2);
 actFunc = actfunctions.relu;
-optim = QRSolver(0.01);
+optim = SGD();
+%optim = QRSolver(0.01);
 net = ELM(inputSize, numUnits, outputSize, actFunc, optim);
 
 % Fitting the net
@@ -18,5 +19,6 @@ net = net.fit(trainX, trainY);
 
 % Valid the net
 predY = net.predict(validX);
+disp(predY)
 err = metrics.mse.func(predY, validY);
 fprintf("Mean square error: %.3f\n", err);

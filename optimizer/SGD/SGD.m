@@ -9,10 +9,10 @@ classdef SGD < Optimizer
       c = size(Y, 2);
       W2 = randn(n, c) * 0.01; 
       
-      lambda = 0.001;
+      lambda = 1e-4;
       eta_0 = 1e-6; % Passo iniziale
-      max_iter = 1000;
-      beta = 0.5;       
+      max_iter = 10000;
+      beta = 0.9;       
       d_prev = zeros(n, c); % Direzione del sottogradiente precedente
 
       for iter = 1:max_iter

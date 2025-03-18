@@ -12,7 +12,9 @@ outputSize = size(Y, 2);
 actFunc = actfunctions.relu;
 
 % --- Test con SGD ---
-optim_sgd = SGD();
+lambda = 1e-4;
+beta = 0.95; 
+optim_sgd = SGD(lambda, beta);
 net_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
 tic;
 net_sgd = net_sgd.fit(trainX, trainY);
@@ -65,7 +67,6 @@ xlabel('Sample Index');
 ylabel('Absolute Error');
 title('Absolute Error per Sample');
 grid on;
-
 
 figure;
 

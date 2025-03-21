@@ -1,4 +1,5 @@
 fprintf("--- M1-A1 experiments ---\n")
+rng(42);
 
 % Caricamento dei dataset -------------------------------------------------
 [X, Y, testX, testY] = load_cup('datasets/ml-cup/ML-CUP24-TR.csv');

@@ -1,4 +1,5 @@
 fprintf("\n----- M2-A2 experiments -----\n")
+rng(42);
 
 % Caricamento dei dataset -------------------------------------------------
 [X, Y, testX, testY] = load_cup('datasets/ml-cup/ML-CUP24-TR.csv');
@@ -24,14 +25,18 @@ net_qr = net_qr.fit(trainX, trainY);
 trainTime_qr = toc;
 predY_qr = net_qr.predict(validX);
 err_qr = metrics.mse.func(predY_qr, validY);
+predY_qr_train = net_qr.predict(trainX);  % Get predictions on training data
+objective_qr = sum(vecnorm(predY_qr_train - trainY, 2, 1).^2);
+
 fprintf("\n--- QR test ---\n")
 fprintf('Training time: %.4f sec\n', trainTime_qr);
 fprintf("MSE_x: %.3f\n",err_qr(1));
 fprintf("MSE_y: %.3f\n",err_qr(2));
-fprintf("MSE_z: %.3f\n\n",err_qr(3));
+fprintf("MSE_z: %.3f\n",err_qr(3));
+fprintf("Objective function value: %.6f\n\n", objective_qr);
 
 % --- Confronto con quadprog ---
-H = double(trainX' * trainX);
+H = double(trainX' * trainX + lambda * eye(size(trainX,2)));
 Aeq = [];
 beq = [];
 lb = [];

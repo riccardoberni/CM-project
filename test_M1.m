@@ -31,19 +31,31 @@ fprintf("MSE_x: %.3f\n",err_sgd(1));
 fprintf("MSE_y: %.3f\n",err_sgd(2));
 fprintf("MSE_z: %.3f\n\n",err_sgd(3));
 
-% --- Test con Lasso ---
-optim_lasso = LassoOptimizer(lambda);
-net_l1_lasso = ELM(inputSize, numUnits, outputSize, actFunc, optim_lasso);
+% --- Test con LASSO ---
 tic;
-net_l1_lasso = net_l1_lasso.fit(trainX, trainY);
+B = zeros(inputSize, outputSize);
+Intercept = zeros(1, outputSize);
+
+for i = 1:outputSize
+    [B_tmp, FitInfo] = lasso(trainX, trainY(:, i), 'Lambda', lambda);
+    B(:, i) = B_tmp;  
+    Intercept(i) = FitInfo.Intercept;
+end
+
 trainTime_lasso = toc;
-predY_lasso = net_l1_lasso.predict(validX);
-err_lasso = metrics.mse.func(predY_lasso, validY);
-fprintf("--- Lasso test ---\n")
+
+% Predizione sui dati di validazione
+predY_lasso = validX * B + Intercept;
+
+% Calcolo dell'errore MSE
+err_lasso = mean((predY_lasso - validY).^2, 1);
+
+fprintf("--- LASSO test ---\n");
 fprintf('Training time: %.4f sec\n', trainTime_lasso);
 fprintf("MSE_x: %.3f\n", err_lasso(1));
 fprintf("MSE_y: %.3f\n", err_lasso(2));
-fprintf("MSE_z: %.3f\n", err_lasso(3));
+fprintf("MSE_z: %.3f\n\n", err_lasso(3));
+
 
 % methods = {'SGD', 'Lasso'};
 % MSE_values = [err_sgd; err_lasso]; % Matrice 2x3 con MSE_x, MSE_y, MSE_z

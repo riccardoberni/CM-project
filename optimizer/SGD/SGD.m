@@ -5,16 +5,18 @@ classdef SGD < Optimizer
   properties
     lambda
     beta
+    lr
   end
   methods
-    function obj = SGD(lambda, beta)
+    function obj = SGD(lambda, beta, lr)
       obj.lambda = lambda;
       obj.beta = beta;
+      obj.lr = lr;
     end
     function W2 = optimize(obj, A, Y)
       n = size(A,2);
       c = size(Y, 2);
-      W2 = randn(n, c) * 0.01; 
+      W2 = randn(n, c) * obj.lr; 
       
       eta_0 = 1e-6; % Passo iniziale
       max_iter = 20000;

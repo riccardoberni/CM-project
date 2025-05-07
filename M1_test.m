@@ -1,63 +1,24 @@
-fprintf("--- M1-A1 grid search on dataset_N1000_d50.mat ---\n");
-
-% Esegui grid search su un solo dataset (es. dataset_N1000_d50.mat)
-datasetFile = 'datasets/syntethic-datasets/dataset_N1000_d50.mat';
-load(datasetFile, 'trainX', 'trainY', 'validX', 'validY');
-[trainX, mu, sigma] = zscore(trainX);
-sigma(sigma == 0) = 1;
-validX = (validX - mu) ./ sigma;
-inputSize = size(trainX, 2);
-outputSize = size(trainY, 2);
-
-% Parametri rete
-numUnits = 100;
-actFunc = actfunctions.sigmoid;
-% Parametri per il grid search
-learningRates = [0.001, 0.01, 0.1];
-betas = [0.8, 0.9, 0.95];
-lambdas = [1e-6, 1e-5, 1e-4];
-
-bestMSE = Inf;  % Inizializza il miglior MSE
-bestParams = struct();  % Per salvare i parametri migliori
-
-% Loop per grid search
-for lr = learningRates
-  for beta = betas
-      for lambda = lambdas
-          optim_sgd = SGD(lambda, beta, lr);
-          net_l1_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
-          net_l1_sgd = net_l1_sgd.fit(trainX, trainY);
-          predY_sgd = net_l1_sgd.predict(validX);
-          err_sgd = metrics.mse.func(predY_sgd, validY);
-          
-          avgMSE = mean(err_sgd);
-          
-          if avgMSE < bestMSE
-              bestMSE = avgMSE;
-              bestParams.learningRate = lr;
-              bestParams.beta = beta;
-              bestParams.lambda = lambda;
-          end
-      end
-  end
-end
-
-% Visualizza i parametri migliori
-fprintf("Best parameters found:\n");
-fprintf("Learning Rate: %.4f\n", bestParams.learningRate);
-lr = bestParams.learningRate;
-fprintf("Beta: %.4f\n", bestParams.beta);
-beta = bestParams.beta;
-fprintf("Lambda: %.6f\n", bestParams.lambda);
-lambda = bestParams.lambda;
-
-% Ora usa i parametri ottimizzati per tutti gli altri dataset
 fprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
 rng(42);
 
-% Cartella contenente i file .mat
+% Folder with file .mat
 dataset_folder = 'datasets/syntethic-datasets';
 files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
+
+% Net parameters
+numUnits = 100;
+actFunc = actfunctions.sigmoid;
+% Optimized Hyper-parameters
+paramFile = 'M1_bestParams.mat';
+if exist(paramFile, 'file')
+    load(paramFile, 'bestParams');
+    lr = bestParams.learningRate;
+    beta = bestParams.beta;
+    lambda = bestParams.lambda;
+    fprintf("Loaded best hyperparameters from file.\n");
+else
+    error('bestParams file not found. Run grid search first.');
+end
 
 dims = []; Ns = [];
 times_sgd = []; times_lasso = [];
@@ -122,5 +83,4 @@ for f = 1:length(files)
     times_lasso(end+1) = trainTime_lasso;
     mse_lasso(end+1, :) = err_lasso;
 end
-
 

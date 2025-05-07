@@ -22,6 +22,7 @@ bestMSE = Inf;  % Inizializza il miglior MSE
 bestParams = struct();  % Per salvare i parametri migliori
 
 % Loop per grid search
+fprintf("\nRunning grid search loop\n");
 for lr = learningRates
     for beta = betas
         for lambda = lambdas

@@ -1,3 +1,4 @@
+clear
 fprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
 rng(42);
 
@@ -24,9 +25,9 @@ dims = []; Ns = [];
 times_sgd = []; times_lasso = [];
 mse_sgd = []; mse_lasso = [];
 
-% Loop su tutti i file
+% Loop on all files
 for f = 1:length(files)
-    % Estrai dimensioni dal nome file (es. dataset_N1000_d20.mat)
+    % extract ds dimensions from file name (es. dataset_N1000_d20.mat)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
@@ -36,7 +37,7 @@ for f = 1:length(files)
     file_path = fullfile(dataset_folder, files(f).name);
     fprintf("\n==> File: %s\n", files(f).name);
 
-    % Caricamento dati
+    % Load data
     load(file_path, 'trainX', 'trainY', 'validX', 'validY');
 
     [trainX, mu, sigma] = zscore(trainX);
@@ -62,6 +63,7 @@ for f = 1:length(files)
     fprintf("MSE_z: %.3f\n", err_sgd(3));
     times_sgd(end+1) = trainTime_sgd;
     mse_sgd(end+1, :) = err_sgd;
+
     % --- LASSO ---
     tic;
     B = zeros(inputSize, outputSize);
@@ -84,3 +86,6 @@ for f = 1:length(files)
     mse_lasso(end+1, :) = err_lasso;
 end
 
+resultsFile = 'M1_results.mat';
+save(resultsFile, 'dims', 'Ns', 'mse_sgd', 'mse_lasso', 'times_sgd', 'times_lasso');
+fprintf("Results saved to %s\n", resultsFile);

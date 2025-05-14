@@ -26,7 +26,7 @@ classdef SGD < Optimizer
       for iter = 1:max_iter
           eta = eta_0 / (1 + obj.lambda * iter); % Passo decrescente
           E = A * W2 - Y; % Errore              
-          grad = A' * E + obj.lambda * sign(W2); % reg L1
+          grad = A' * E + obj.lambda * sign(W2); % L1 regularization
           
           d = -grad + obj.beta * d_prev; % Direzione deflessa
           W2 = W2 + eta * d;

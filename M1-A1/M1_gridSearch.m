@@ -68,4 +68,4 @@ fprintf("Beta: %.4f\n", bestParams.beta);
 fprintf("Lambda: %.6f\n", bestParams.lambda);
 
 % Salva i parametri migliori
-save('M1_bestParams.mat', 'bestParams');
+save('M1-A1/M1_bestParams.mat', 'bestParams');

@@ -15,7 +15,6 @@ if exist(paramFile, 'file')
     load(paramFile, 'bestParams');
     lr = bestParams.learningRate;
     beta = bestParams.beta;
-    lambda = bestParams.lambda;
     fprintf("Loaded best hyperparameters from file.\n");
 else
     error('bestParams file not found. Run grid search first.');

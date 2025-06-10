@@ -32,10 +32,22 @@ classdef ELM
       obj.optim = optim;
     end
 
-    function obj = fit(obj, X, Y)
-      H = obj.input2hidden(X);
-      obj.W2 = obj.optim.optimize(H, Y);
+    function [obj, stats] = fit(obj, X, Y)
+        H = obj.input2hidden(X);
+        
+        % Timing e ottimizzazione
+        tic;
+        [W2_opt, stats] = obj.optim.optimize(H, Y);  % assume che il solver restituisca stats
+        elapsed = toc;
+    
+        obj.W2 = W2_opt;
+    
+        % Aggiunta del tempo nel caso non ci fosse
+        if ~isfield(stats, 'time')
+            stats.time = elapsed;
+        end
     end
+
 
     function Y = predict(obj, X)
       H = obj.input2hidden(X);

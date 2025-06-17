@@ -37,7 +37,7 @@ classdef ELM
         
         % Timing e ottimizzazione
         tic;
-        [W2_opt, stats] = obj.optim.optimize(H, Y);  % assume che il solver restituisca stats
+        [W2_opt, stats] = obj.optim.optimize(H, Y);  
         elapsed = toc;
     
         obj.W2 = W2_opt;
@@ -47,7 +47,6 @@ classdef ELM
             stats.time = elapsed;
         end
     end
-
 
     function Y = predict(obj, X)
       H = obj.input2hidden(X);

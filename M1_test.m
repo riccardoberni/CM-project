@@ -2,89 +2,91 @@ clear
 fprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
 rng(42);
 
-% Folder with file .mat
+% Dataset 
 dataset_folder = 'datasets/syntethic-datasets';
 files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
-% Net parameters
+% Fixed ELM parameters
 numUnits = 100;
 actFunc = actfunctions.sigmoid;
-% Optimized Hyper-parameters
-paramFile = 'M1_bestParams.mat';
-if exist(paramFile, 'file')
-    load(paramFile, 'bestParams');
-    lr = bestParams.learningRate;
-    beta = bestParams.beta;
-    fprintf("Loaded best hyperparameters from file.\n");
-else
-    error('bestParams file not found. Run grid search first.');
-end
 
+% Fixed hyper-parameters
+lambda = 1e-5;
+
+% Tuned hyper-parameters
+load('M1-A1/M1_bestParams.mat', 'bestParams');
+beta = bestParams.beta;
+lr = bestParams.learningRate;
+
+% Results inizialization
 dims = []; Ns = [];
+residual_sgd = []; residual_lasso = [];
+residual_relerr_sgd = []; residual_relerr_lasso = [];
 times_sgd = []; times_lasso = [];
-mse_sgd = []; mse_lasso = [];
 
-% Loop on all files
 for f = 1:length(files)
-    % extract ds dimensions from file name (es. dataset_N1000_d20.mat)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
     dims(end+1) = d;
     Ns(end+1) = N;
-
+    
+    % Dataset loader
     file_path = fullfile(dataset_folder, files(f).name);
     fprintf("\n==> File: %s\n", files(f).name);
+    load(file_path, 'X', 'Y');
 
-    % Load data
-    load(file_path, 'trainX', 'trainY', 'validX', 'validY');
+    % Normalization
+    [X, mu, sigma] = zscore(X);
+    sigma(sigma == 0) = 1;
 
-    [trainX, mu, sigma] = zscore(trainX);
-    sigma(sigma == 0) = 1; % Evita divisioni per 0
-    validX = (validX - mu) ./ sigma; 
-    
-    inputSize = size(trainX, 2);
-    outputSize = size(trainY, 2);
+    inputSize = size(X, 2);
+    outputSize = size(Y, 2);
 
-    % --- SGD ---
+    % ---------------------------- SGD ----------------------------
     optim_sgd = SGD(lambda, beta, lr);
-    net_l1_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
+    net_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
     tic;
-    net_l1_sgd = net_l1_sgd.fit(trainX, trainY);
+    net_sgd = net_sgd.fit(X, Y);
     trainTime_sgd = toc;
-    predY_sgd = net_l1_sgd.predict(validX);
-    err_sgd = metrics.mse.func(predY_sgd, validY);
+
+    predY_sgd = net_sgd.predict(X);
+    residual_s = norm(predY_sgd - Y, 'fro');
+    rel_error_s = residual_s / norm(Y, 'fro');
 
     fprintf("--- SGD ---\n");
-    fprintf("Training time: %.4f sec\n", trainTime_sgd);
-    fprintf("MSE_x: %.3f\n", err_sgd(1));
-    fprintf("MSE_y: %.3f\n", err_sgd(2));
-    fprintf("MSE_z: %.3f\n", err_sgd(3));
-    times_sgd(end+1) = trainTime_sgd;
-    mse_sgd(end+1, :) = err_sgd;
+    fprintf("Residual: %.4e\n", residual_s);
+    fprintf("Relative error: %.4e\n", rel_error_s);
 
-    % --- LASSO ---
+    residual_sgd(end+1) = residual_s;
+    residual_relerr_sgd(end+1) = rel_error_s;
+    times_sgd(end+1) = trainTime_sgd;
+
+    % ---------------------------- LASSO ----------------------------
+    laso_solv = LassoSolver(lambda);
+    net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
     tic;
-    B = zeros(inputSize, outputSize);
-    Intercept = zeros(1, outputSize);
-    for i = 1:outputSize
-        [B_tmp, FitInfo] = lasso(trainX, trainY(:, i), 'Lambda', lambda);
-        B(:, i) = B_tmp;
-        Intercept(i) = FitInfo.Intercept;
-    end
+    net_lasso = net_lasso.fit(X,Y);
     trainTime_lasso = toc;
-    predY_lasso = validX * B + Intercept;
-    err_lasso = mean((predY_lasso - validY).^2, 1);
+
+    predY_lasso = net_lasso.predict(X);
+    residual_l = norm(predY_lasso - Y, 'fro');
+    rel_error_l = residual_l / norm(Y, 'fro');
 
     fprintf("--- LASSO ---\n");
-    fprintf("Training time: %.4f sec\n", trainTime_lasso);
-    fprintf("MSE_x: %.3f\n", err_lasso(1));
-    fprintf("MSE_y: %.3f\n", err_lasso(2));
-    fprintf("MSE_z: %.3f\n", err_lasso(3));
+    fprintf("Residual: %.4e\n", residual_l);
+    fprintf("Relative error: %.4e\n", rel_error_l);
+
+    residual_lasso(end+1) = residual_l;
+    residual_relerr_lasso(end+1) = rel_error_l;
     times_lasso(end+1) = trainTime_lasso;
-    mse_lasso(end+1, :) = err_lasso;
 end
 
-resultsFile = 'M1_results.mat';
-save(resultsFile, 'dims', 'Ns', 'mse_sgd', 'mse_lasso', 'times_sgd', 'times_lasso');
-fprintf("Results saved to %s\n", resultsFile);
+save(fullfile('M1-A1', 'M1_results.mat'), ...
+    'dims', 'Ns', ...
+    'residual_sgd', 'residual_relerr_sgd', 'times_sgd', ...
+    'residual_lasso', 'residual_relerr_lasso', 'times_lasso');
+
+fprintf("✅ Results saved in M1-A1/M1_results.mat\n");
+
+

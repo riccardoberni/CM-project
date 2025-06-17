@@ -13,11 +13,11 @@ X = zscore(X);  % standardizzazione
 % Parametri rete
 numUnits = 100;
 actFunc = actfunctions.sigmoid;
-lambda = 1e-6;
+lambda = 1e-5;
 
 % Parametri da testare
-betas = [0.8, 0.9, 0.95];
-lrs = [1e-6, 1e-5, 1e-4];
+betas = [0.5, 0.6, 0.65, 0.7, 0.8, 0.9];
+lrs = [1e-4, 1e-3, 1e-2];
 
 % Variabile per salvare la combinazione migliore
 bestParams = struct();
@@ -52,6 +52,7 @@ for beta = betas
             bestParams.rel_err = rel_err;
             bestParams.time = elapsed;
             bestParams.iterations = stats.iterations;
+            bestParams.ErrorTrace = stats.error_trace;
         end
 
         fprintf("lr=%.0e, beta=%.2f -> rel_err=%.4e, time=%.2fs\n", ...
@@ -67,6 +68,12 @@ fprintf("Lambda: %.1e\n", bestParams.lambda);
 fprintf("Relative Error: %.2e\n", bestParams.rel_err);
 fprintf("Time: %.2fs\n", bestParams.time);
 fprintf("Iterations: %d\n", bestParams.iterations);
+
+plot(bestParams.ErrorTrace);
+xlabel('Iteration');
+ylabel('Relative Error');
+title('DSM Convergence');
+grid on;
 
 % Salva su file
 save('M1-A1/M1_bestParams.mat', 'bestParams');

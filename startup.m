@@ -6,5 +6,5 @@ addpath net/
 addpath utils/
 addpath functions/
 addpath M1-A1/
-addpath M1-A1/plots
+addpath M1-A1/gridSearch/
 addpath M2-A2/

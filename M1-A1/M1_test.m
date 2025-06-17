@@ -14,7 +14,7 @@ actFunc = actfunctions.sigmoid;
 lambda = 1e-5;
 
 % Tuned hyper-parameters
-load('M1-A1/M1_bestParams.mat', 'bestParams');
+load('M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
 beta = bestParams.beta;
 lr = bestParams.learningRate;
 
@@ -87,6 +87,6 @@ save(fullfile('M1-A1', 'M1_results.mat'), ...
     'residual_sgd', 'residual_relerr_sgd', 'times_sgd', ...
     'residual_lasso', 'residual_relerr_lasso', 'times_lasso');
 
-fprintf("✅ Results saved in M1-A1/M1_results.mat\n");
+fprintf("\n✅ Results saved in M1-A1/M1_results.mat\n");
 
 

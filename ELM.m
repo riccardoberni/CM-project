@@ -3,9 +3,6 @@ classdef ELM
   properties
     actFunc
     optim
-  end
-
-  properties (Access=private)
     W1
     W2
   end
@@ -53,14 +50,9 @@ classdef ELM
       Y = H*obj.W2;
     end
 
-  end
-
-  methods (Access=private)
-
     function H = input2hidden(obj, X)
       H = obj.actFunc.func(X*obj.W1);
     end
 
   end
-
 end

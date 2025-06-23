@@ -1,2 +1,92 @@
 
 --- M2-A2 experiments on synthetic datasets ---
+--- QR ---
+Residual: 4.5252e+01
+Relative error: 3.6378e-01
+Gradient residual: 2.9732e-03
+Training time: 1.1686e+02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 4.5252e+01
+Relative error: 3.6378e-01
+Gradient residual: 2.9732e-03
+Training time: 5.4794e-02
+--- QR ---
+Residual: 1.1873e+02
+Relative error: 8.7989e-01
+Gradient residual: 2.9457e-05
+Training time: 1.1407e+02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 1.1873e+02
+Relative error: 8.7989e-01
+Gradient residual: 2.9457e-05
+Training time: 1.4116e-02
+--- QR ---
+Residual: 1.3738e+02
+Relative error: 9.8174e-01
+Gradient residual: 9.0971e-06
+Training time: 1.1599e+02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 1.3738e+02
+Relative error: 9.8174e-01
+Gradient residual: 9.0971e-06
+Training time: 1.5013e-02
+--- QR ---
+Residual: 1.3713e+01
+Relative error: 3.6023e-01
+Gradient residual: 4.0478e-03
+Training time: 1.4174e+00
+--- Backslash (\, con regolarizzazione) ---
+Residual: 1.3713e+01
+Relative error: 3.6023e-01
+Gradient residual: 4.0478e-03
+Training time: 1.2806e-02
+--- QR ---
+Residual: 3.4902e+01
+Relative error: 8.3586e-01
+Gradient residual: 4.2828e-05
+Training time: 1.3432e+00
+--- Backslash (\, con regolarizzazione) ---
+Residual: 3.4902e+01
+Relative error: 8.3586e-01
+Gradient residual: 4.2828e-05
+Training time: 1.5118e-03
+--- QR ---
+Residual: 4.1146e+01
+Relative error: 9.3192e-01
+Gradient residual: 1.9814e-05
+Training time: 1.3276e+00
+--- Backslash (\, con regolarizzazione) ---
+Residual: 4.1146e+01
+Relative error: 9.3192e-01
+Gradient residual: 1.9814e-05
+Training time: 1.4865e-03
+--- QR ---
+Residual: 3.3738e+00
+Relative error: 2.7597e-01
+Gradient residual: 5.0527e-03
+Training time: 1.7025e-02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 3.3738e+00
+Relative error: 2.7597e-01
+Gradient residual: 5.0527e-03
+Training time: 5.2990e-04
+--- QR ---
+Residual: 1.0578e+00
+Relative error: 7.7037e-02
+Gradient residual: 3.3521e-03
+Training time: 1.7850e-02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 1.0578e+00
+Relative error: 7.7037e-02
+Gradient residual: 3.3521e-03
+Training time: 4.1960e-04
+--- QR ---
+Residual: 3.1739e+00
+Relative error: 2.2863e-01
+Gradient residual: 3.5039e-03
+Training time: 1.8047e-02
+--- Backslash (\, con regolarizzazione) ---
+Residual: 3.1739e+00
+Relative error: 2.2863e-01
+Gradient residual: 3.5039e-03
+Training time: 4.2110e-04

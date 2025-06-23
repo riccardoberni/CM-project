@@ -1,4 +1,4 @@
-clear; clc;
+clear
 
 % Load results: Ns, dims, residual_*, times_*
 load('M2-A2/M2_results.mat');

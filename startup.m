@@ -2,7 +2,6 @@ addpath optimizer/
 addpath optimizer/QR/
 addpath optimizer/SGD/
 addpath optimizer/LASSO/
-addpath net/
 addpath utils/
 addpath functions/
 addpath M1-A1/

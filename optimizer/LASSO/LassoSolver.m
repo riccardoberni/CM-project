@@ -15,12 +15,14 @@ classdef LassoSolver < Optimizer
     end
 
     function [W2, stats] = optimize(obj, H, Y)
+      
       % H: hidden layer matrix (m × n)
       % Y: target output (m × c)
       [~, c] = size(Y);
       n = size(H, 2);
       W2 = zeros(n, c);
       Intercept = zeros(1, c);
+
       tic;
       for i = 1:c
         [B_tmp, FitInfo] = lasso(H, Y(:, i), 'Lambda', obj.lambda);
@@ -29,19 +31,18 @@ classdef LassoSolver < Optimizer
       end
       elapsed = toc;
 
-      % Calcolo predizione per il residuo
+      % Prediction for residual
       Y_pred = H * W2 + Intercept;
       residual = norm(Y_pred - Y, 'fro');
       rel_err = residual / norm(Y, 'fro');
 
-      % Statistiche compatibili
-      stats.iterations = 1;  % metodo diretto
+      % Compatible stats
+      stats.iterations = 1;  
       stats.residual_norm = residual;
       stats.relative_error = rel_err;
       stats.time = elapsed;
-      stats.intercept = Intercept;  % opzionale
+      stats.intercept = Intercept;
+
     end
-
   end
-
 end

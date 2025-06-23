@@ -16,8 +16,7 @@ classdef SGD < Optimizer
     function [W2, stats] = optimize(obj, A, Y)
       [m, n] = size(A);
       c = size(Y, 2);
-      W2 = randn(n, c) * 0.1;
-  
+      W2 = randn(n, c) * 0.1;  
       eta_0 = obj.lr;
       max_iter = 20000;
       tol = 1e-3;
@@ -32,7 +31,6 @@ classdef SGD < Optimizer
           if rel_err < tol
               break;
           end
-  
           grad = 2 * A' * E + obj.lambda * sign(W2); 
           alpha_i = 1 / (1 + obj.beta * iter);
           d = alpha_i * (-grad) + (1 - alpha_i) * d_prev;
@@ -40,8 +38,7 @@ classdef SGD < Optimizer
   
           eta = eta_0 / sqrt(iter);
           W2 = W2 + eta * d;
-          d_prev = d;
-          
+          d_prev = d; 
       end
       elapsed = toc;
       stats.iterations = iter;

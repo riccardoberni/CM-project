@@ -5,9 +5,6 @@ classdef Optimizer
   end
 
   methods (Abstract)
-
     Y = optimize(varargin)
-
   end
-
 end

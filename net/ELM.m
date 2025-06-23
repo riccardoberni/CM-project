@@ -35,14 +35,14 @@ classdef ELM
     function [obj, stats] = fit(obj, X, Y)
         H = obj.input2hidden(X);
         
-        % Timing e ottimizzazione
+        % Timing and optimization
         tic;
         [W2_opt, stats] = obj.optim.optimize(H, Y);  
         elapsed = toc;
     
         obj.W2 = W2_opt;
     
-        % Aggiunta del tempo nel caso non ci fosse
+        % Add time if needed
         if ~isfield(stats, 'time')
             stats.time = elapsed;
         end

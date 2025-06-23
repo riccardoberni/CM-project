@@ -1,4 +1,5 @@
 clear
+rng(42);
 
 % Plot folder
 if ~exist('M1-A1/plots', 'dir')
@@ -34,24 +35,24 @@ bestScore = Inf;
 % Loop tuning
 for beta = betas
     for lr = lrs
-        % Inizializza rete e ottimizzatore
+        % Net and optimizer inizialization
         optim_sgd = SGD(lambda, beta, lr);
         net_l1_sgd = ELM(d, numUnits, m, actFunc, optim_sgd);
 
-        % Misura tempo
+        % Time metric
         tic;
         [net_l1_sgd, stats] = net_l1_sgd.fit(X, Y);  
         elapsed = toc;
 
-        % Predizione
+        % Prediction
         predY = net_l1_sgd.predict(X);
 
-        % Calcolo errore relativo
+        % Relative error computation
         residual = Y - predY;
         rel_err = norm(residual, 'fro') / norm(Y, 'fro');
 
-        % Salvataggio se migliore
-        score = rel_err;  % oppure anche: score = rel_err * elapsed;
+        % Save if it is the best 
+        score = rel_err; 
         if score < bestScore
             bestScore = score;
             bestParams.learningRate = lr;
@@ -66,6 +67,7 @@ for beta = betas
         msg = sprintf("lr=%.0e, beta=%.2f -> rel_err=%.4e, time=%.2fs\n", ...
           lr, beta, rel_err, elapsed);
         fprintf(msg); fprintf(logFile, msg);
+
     end
 end
 
@@ -95,5 +97,4 @@ title('DSM Convergence');
 grid on;
 saveas(gcf, fullfile("M1-A1/plots/", 'DSM_convergence.png'));
 
-% Salva su file
 save('M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');

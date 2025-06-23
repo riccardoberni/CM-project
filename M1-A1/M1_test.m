@@ -1,6 +1,10 @@
 clear
-fprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
 rng(42);
+
+% File to save the output
+logFile = fopen('M1-A1/M1-test_output.txt', 'w');
+msg = sprintf("--- M1-A1 experiments on synthetic datasets ---\n");
+fprintf(msg); fprintf(logFile, msg);
 
 % Dataset 
 dataset_folder = 'datasets/syntethic-datasets';
@@ -34,6 +38,7 @@ for f = 1:length(files)
     % Dataset loader
     file_path = fullfile(dataset_folder, files(f).name);
     fprintf("\n==> File: %s\n", files(f).name);
+    fprintf(logFile, "\n==> File: %s\n", files(f).name);
     load(file_path, 'X', 'Y');
 
     % Normalization
@@ -53,10 +58,15 @@ for f = 1:length(files)
     predY_sgd = net_sgd.predict(X);
     residual_s = norm(predY_sgd - Y, 'fro');
     rel_error_s = residual_s / norm(Y, 'fro');
-
-    fprintf("--- SGD ---\n");
+    
+    fprintf("--- SGD ---\n"); 
     fprintf("Residual: %.4e\n", residual_s);
     fprintf("Relative error: %.4e\n", rel_error_s);
+    fprintf("Training time: %.4e\n", trainTime_sgd);
+    fprintf(logFile,"--- SGD ---\n");
+    fprintf(logFile,"Residual: %.4e\n", residual_s);
+    fprintf(logFile,"Relative error: %.4e\n", rel_error_s);
+    fprintf(logFile,"Training time: %.4e\n", trainTime_sgd);
 
     residual_sgd(end+1) = residual_s;
     residual_relerr_sgd(end+1) = rel_error_s;
@@ -76,11 +86,18 @@ for f = 1:length(files)
     fprintf("--- LASSO ---\n");
     fprintf("Residual: %.4e\n", residual_l);
     fprintf("Relative error: %.4e\n", rel_error_l);
+    fprintf("Training time: %.4e\n", trainTime_lasso);
+    fprintf(logFile,"--- LASSO ---\n");
+    fprintf(logFile,"Residual: %.4e\n", residual_l);
+    fprintf(logFile,"Relative error: %.4e\n", rel_error_l);
+    fprintf(logFile,"Training time: %.4e\n", trainTime_lasso);
 
     residual_lasso(end+1) = residual_l;
     residual_relerr_lasso(end+1) = rel_error_l;
     times_lasso(end+1) = trainTime_lasso;
 end
+
+fclose(logFile);
 
 save(fullfile('M1-A1', 'M1_results.mat'), ...
     'dims', 'Ns', ...

@@ -1,92 +1,190 @@
-
 --- M2-A2 experiments on synthetic datasets ---
+
 --- QR ---
 Residual: 4.5252e+01
 Relative error: 3.6378e-01
 Gradient residual: 2.9732e-03
-Training time: 1.1686e+02
+Regularized gradient residual: 2.4664e-09
+Training time: 7.1739e-01
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 4.5252e+01
 Relative error: 3.6378e-01
 Gradient residual: 2.9732e-03
-Training time: 5.4794e-02
+Regularized gradient residual: 3.4626e-09
+Training time: 1.2217e-02
+
+--- Quadprog ---
+Residual: 4.5252e+01
+Relative error: 3.6378e-01
+Gradient residual: 2.9732e-03
+Regularized gradient residual: 3.9570e-08
+Training time: 1.0424e-02
+
 --- QR ---
 Residual: 1.1873e+02
 Relative error: 8.7989e-01
 Gradient residual: 2.9457e-05
-Training time: 1.1407e+02
+Regularized gradient residual: 2.9938e-11
+Training time: 8.3172e-01
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 1.1873e+02
 Relative error: 8.7989e-01
 Gradient residual: 2.9457e-05
-Training time: 1.4116e-02
+Regularized gradient residual: 1.8069e-11
+Training time: 1.4001e-02
+
+--- Quadprog ---
+Residual: 1.1873e+02
+Relative error: 8.7989e-01
+Gradient residual: 2.9458e-05
+Regularized gradient residual: 1.4899e-10
+Training time: 5.7403e-03
+
 --- QR ---
 Residual: 1.3738e+02
 Relative error: 9.8174e-01
 Gradient residual: 9.0971e-06
-Training time: 1.1599e+02
+Regularized gradient residual: 8.7853e-12
+Training time: 7.1469e-01
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 1.3738e+02
 Relative error: 9.8174e-01
 Gradient residual: 9.0971e-06
-Training time: 1.5013e-02
+Regularized gradient residual: 1.5214e-11
+Training time: 1.1470e-02
+
+--- Quadprog ---
+Residual: 1.3738e+02
+Relative error: 9.8174e-01
+Gradient residual: 9.0971e-06
+Regularized gradient residual: 4.6667e-11
+Training time: 4.6885e-03
+
 --- QR ---
 Residual: 1.3713e+01
 Relative error: 3.6023e-01
 Gradient residual: 4.0478e-03
-Training time: 1.4174e+00
+Regularized gradient residual: 7.3304e-10
+Training time: 2.8921e-02
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 1.3713e+01
 Relative error: 3.6023e-01
 Gradient residual: 4.0478e-03
-Training time: 1.2806e-02
+Regularized gradient residual: 4.1019e-10
+Training time: 2.1064e-03
+
+--- Quadprog ---
+Residual: 1.3713e+01
+Relative error: 3.6023e-01
+Gradient residual: 4.0478e-03
+Regularized gradient residual: 1.2372e-07
+Training time: 3.9853e-03
+
 --- QR ---
 Residual: 3.4902e+01
 Relative error: 8.3586e-01
 Gradient residual: 4.2828e-05
-Training time: 1.3432e+00
+Regularized gradient residual: 5.6329e-12
+Training time: 2.9740e-02
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 3.4902e+01
 Relative error: 8.3586e-01
 Gradient residual: 4.2828e-05
-Training time: 1.5118e-03
+Regularized gradient residual: 6.5155e-12
+Training time: 3.0416e-03
+
+--- Quadprog ---
+Residual: 3.4902e+01
+Relative error: 8.3586e-01
+Gradient residual: 4.2829e-05
+Regularized gradient residual: 2.1396e-10
+Training time: 4.2678e-03
+
 --- QR ---
 Residual: 4.1146e+01
 Relative error: 9.3192e-01
 Gradient residual: 1.9814e-05
-Training time: 1.3276e+00
+Regularized gradient residual: 3.6542e-12
+Training time: 2.6611e-02
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 4.1146e+01
 Relative error: 9.3192e-01
 Gradient residual: 1.9814e-05
-Training time: 1.4865e-03
+Regularized gradient residual: 3.4192e-12
+Training time: 1.6892e-03
+
+--- Quadprog ---
+Residual: 4.1146e+01
+Relative error: 9.3192e-01
+Gradient residual: 1.9814e-05
+Regularized gradient residual: 9.9328e-11
+Training time: 5.2733e-03
+
 --- QR ---
 Residual: 3.3738e+00
 Relative error: 2.7597e-01
 Gradient residual: 5.0527e-03
-Training time: 1.7025e-02
+Regularized gradient residual: 7.9461e-11
+Training time: 7.9137e-03
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 3.3738e+00
 Relative error: 2.7597e-01
 Gradient residual: 5.0527e-03
-Training time: 5.2990e-04
+Regularized gradient residual: 9.2996e-11
+Training time: 1.3162e-03
+
+--- Quadprog ---
+Residual: 3.3738e+00
+Relative error: 2.7597e-01
+Gradient residual: 5.0528e-03
+Regularized gradient residual: 2.8325e-07
+Training time: 4.5863e-03
+
 --- QR ---
 Residual: 1.0578e+00
 Relative error: 7.7037e-02
 Gradient residual: 3.3521e-03
-Training time: 1.7850e-02
+Regularized gradient residual: 4.8153e-11
+Training time: 4.7849e-03
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 1.0578e+00
 Relative error: 7.7037e-02
 Gradient residual: 3.3521e-03
-Training time: 4.1960e-04
+Regularized gradient residual: 4.4127e-11
+Training time: 8.2330e-04
+
+--- Quadprog ---
+Residual: 1.0578e+00
+Relative error: 7.7038e-02
+Gradient residual: 3.3522e-03
+Regularized gradient residual: 1.5706e-07
+Training time: 4.4792e-03
+
 --- QR ---
 Residual: 3.1739e+00
 Relative error: 2.2863e-01
 Gradient residual: 3.5039e-03
-Training time: 1.8047e-02
+Regularized gradient residual: 4.3475e-11
+Training time: 5.2080e-03
+
 --- Backslash (\, con regolarizzazione) ---
 Residual: 3.1739e+00
 Relative error: 2.2863e-01
 Gradient residual: 3.5039e-03
-Training time: 4.2110e-04
+Regularized gradient residual: 1.7305e-10
+Training time: 8.9090e-04
+
+--- Quadprog ---
+Residual: 3.1739e+00
+Relative error: 2.2863e-01
+Gradient residual: 3.5040e-03
+Regularized gradient residual: 1.4713e-07
+Training time: 4.4297e-03

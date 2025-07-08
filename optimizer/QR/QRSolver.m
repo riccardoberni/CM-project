@@ -20,8 +20,7 @@ classdef QRSolver < Optimizer
         Ahat = [A; sqrt(obj.lambda)*eye(n)];
     
         tic;
-        [Q, R] = qr_factorization(Ahat);
-        X = R \ (Q' * Yhat);
+        X = qr_solve_regularized(A, Y, obj.lambda);
         elapsed = toc;
     
         residual = norm(A * X - Y, 'fro');

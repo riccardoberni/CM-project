@@ -34,6 +34,7 @@ for f = 1:length(files)
 
     file_path = fullfile(dataset_folder, files(f).name);
     fprintf("\n==> File: %s\n", files(f).name);
+    fprintf(logFile, "\n==> File: %s\n", files(f).name);
     load(file_path, 'X', 'Y');
 
     % Normalizzazione

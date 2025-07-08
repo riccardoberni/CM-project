@@ -1,5 +1,6 @@
 --- M2-A2 experiments on synthetic datasets ---
 
+==> File: dataset_N10000_d5.mat
 --- QR ---
 Residual: 4.5252e+01
 Relative error: 3.6378e-01
@@ -21,6 +22,7 @@ Gradient residual: 2.9732e-03
 Regularized gradient residual: 3.9570e-08
 Training time: 1.0424e-02
 
+==> File: dataset_N10000_d50.mat
 --- QR ---
 Residual: 1.1873e+02
 Relative error: 8.7989e-01
@@ -42,6 +44,7 @@ Gradient residual: 2.9458e-05
 Regularized gradient residual: 1.4899e-10
 Training time: 5.7403e-03
 
+==> File: dataset_N10000_d500.mat
 --- QR ---
 Residual: 1.3738e+02
 Relative error: 9.8174e-01
@@ -63,6 +66,7 @@ Gradient residual: 9.0971e-06
 Regularized gradient residual: 4.6667e-11
 Training time: 4.6885e-03
 
+==> File: dataset_N1000_d5.mat
 --- QR ---
 Residual: 1.3713e+01
 Relative error: 3.6023e-01
@@ -84,6 +88,7 @@ Gradient residual: 4.0478e-03
 Regularized gradient residual: 1.2372e-07
 Training time: 3.9853e-03
 
+==> File: dataset_N1000_d50.mat
 --- QR ---
 Residual: 3.4902e+01
 Relative error: 8.3586e-01
@@ -105,6 +110,7 @@ Gradient residual: 4.2829e-05
 Regularized gradient residual: 2.1396e-10
 Training time: 4.2678e-03
 
+==> File: dataset_N1000_d500.mat
 --- QR ---
 Residual: 4.1146e+01
 Relative error: 9.3192e-01
@@ -126,6 +132,7 @@ Gradient residual: 1.9814e-05
 Regularized gradient residual: 9.9328e-11
 Training time: 5.2733e-03
 
+==> File: dataset_N100_d5.mat
 --- QR ---
 Residual: 3.3738e+00
 Relative error: 2.7597e-01
@@ -147,6 +154,7 @@ Gradient residual: 5.0528e-03
 Regularized gradient residual: 2.8325e-07
 Training time: 4.5863e-03
 
+==> File: dataset_N100_d50.mat
 --- QR ---
 Residual: 1.0578e+00
 Relative error: 7.7037e-02
@@ -168,6 +176,7 @@ Gradient residual: 3.3522e-03
 Regularized gradient residual: 1.5706e-07
 Training time: 4.4792e-03
 
+==> File: dataset_N100_d500.mat
 --- QR ---
 Residual: 3.1739e+00
 Relative error: 2.2863e-01

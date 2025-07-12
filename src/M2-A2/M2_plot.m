@@ -1,10 +1,10 @@
 clear
 
 % Load results: Ns, dims, residual_*, times_*
-load('M2-A2/M2_results.mat');
+load('src/M2-A2/M2_results.mat');
 
 % Prepare output directory for plots
-output_dir = 'M2-A2/plots';
+output_dir = 'src/M2-A2/plots';
 if ~exist(output_dir, 'dir')
     mkdir(output_dir);
 end

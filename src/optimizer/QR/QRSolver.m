@@ -25,7 +25,7 @@ classdef QRSolver < Optimizer
     
         residual = norm(A * X - Y, 'fro');
     
-        stats.iterations = 1;  % metodo diretto → 1 "iterazione"
+        stats.iterations = 1;  % direct method → 1 "iteration"
         stats.residual_norm = residual;
         stats.time = elapsed;
     end

@@ -1,0 +1,51 @@
+--- M1-A1 experiments on synthetic datasets ---
+
+==> File: dataset_N1000_d50.mat
+--- SGD ---
+Residual: 4.9351e+01
+Relative error: 9.0147e-01
+Training time: 2.7497e+00
+--- LASSO ---
+Residual: 4.7763e+01
+Relative error: 8.7247e-01
+Training time: 2.0367e-01
+
+==> File: dataset_N1000_d500.mat
+--- SGD ---
+Residual: 5.1521e+01
+Relative error: 9.4111e-01
+Training time: 2.5740e+00
+--- LASSO ---
+Residual: 5.1304e+01
+Relative error: 9.3715e-01
+Training time: 5.5291e-02
+
+==> File: dataset_N100_d5.mat
+--- SGD ---
+Residual: 1.0593e+01
+Relative error: 6.1466e-01
+Training time: 2.2973e-01
+--- LASSO ---
+Residual: 1.0978e+02
+Relative error: 6.3702e+00
+Training time: 3.2229e-01
+
+==> File: dataset_N100_d50.mat
+--- SGD ---
+Residual: 1.3018e+01
+Relative error: 7.5540e-01
+Training time: 2.1771e-01
+--- LASSO ---
+Residual: 1.0971e+01
+Relative error: 6.3658e-01
+Training time: 2.9910e-01
+
+==> File: dataset_N100_d500.mat
+--- SGD ---
+Residual: 1.2515e+01
+Relative error: 7.2617e-01
+Training time: 1.9853e-01
+--- LASSO ---
+Residual: 6.7624e+00
+Relative error: 3.9239e-01
+Training time: 4.2029e-01

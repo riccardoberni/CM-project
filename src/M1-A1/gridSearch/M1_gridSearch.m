@@ -2,12 +2,12 @@ clear
 rng(42);
 
 % Plot folder
-if ~exist('M1-A1/plots', 'dir')
-    mkdir('M1-A1/plots');
+if ~exist('src/M1-A1/plots', 'dir')
+    mkdir('src/M1-A1/plots');
 end
 
 % File to save the output
-logFile = fopen('M1-A1/gridSearch/gs_summary.txt', 'w');
+logFile = fopen('src/M1-A1/gridSearch/gs_summary.txt', 'w');
 msg = sprintf("--- M1-A1 param tuning on fixed problem ---\n");
 fprintf(msg); fprintf(logFile, msg);
 
@@ -95,6 +95,6 @@ xlabel('Iteration');
 ylabel('Relative Error');
 title('DSM Convergence');
 grid on;
-saveas(gcf, fullfile("M1-A1/plots/", 'DSM_convergence.png'));
+saveas(gcf, fullfile("src/M1-A1/plots/", 'DSM_convergence.png'));
 
-save('M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
+save('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');

@@ -1,9 +1,9 @@
-addpath optimizer/
-addpath optimizer/QR/
-addpath optimizer/SGD/
-addpath optimizer/LASSO/
+addpath src/
+addpath src/optimizer/
+addpath src/optimizer/QR/
+addpath src/optimizer/SGD/
+addpath src/optimizer/LASSO/
 addpath utils/
-addpath functions/
-addpath M1-A1/
-addpath M1-A1/gridSearch/
-addpath M2-A2/
+addpath src/M1-A1/
+addpath src/M1-A1/gridSearch/
+addpath src/M2-A2/

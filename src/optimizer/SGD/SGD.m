@@ -27,15 +27,15 @@ classdef SGD < Optimizer
           E = A * W2 - Y;
           res = norm(E, 'fro');
           rel_err = res / norm(Y, 'fro');
-          err_trace(iter) = rel_err; % tiene traccia dell'errore
+          err_trace(iter) = rel_err; % keep track of the error
           if rel_err < tol
               break;
           end
           grad = 2 * A' * E + obj.lambda * sign(W2); 
           alpha_i = 1 / (1 + obj.beta * iter);
           d = alpha_i * (-grad) + (1 - alpha_i) * d_prev;
-          d = d / norm(d, 'fro');  % direzione a norma unitaria
-  
+          d = d / norm(d, 'fro'); 
+          
           eta = eta_0 / sqrt(iter);
           W2 = W2 + eta * d;
           d_prev = d; 

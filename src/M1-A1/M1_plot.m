@@ -1,9 +1,9 @@
 clear; clc;
 
-load('M1-A1/M1_results.mat');  % carica: Ns, dims, residual_* e times_*
+load('src/M1-A1/M1_results.mat');  % carica: Ns, dims, residual_* e times_*
 
 % Preparazione cartella output
-output_dir = 'M1-A1/plots';
+output_dir = 'src/M1-A1/plots';
 if ~exist(output_dir, 'dir')
     mkdir(output_dir);
 end

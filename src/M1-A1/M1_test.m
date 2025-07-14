@@ -2,7 +2,7 @@ clear
 rng(42);
 
 % File to save the output
-logFile = fopen('src/M1-A1/M1-test_output.txt', 'w');
+logFile = fopen('results/M1-test_output.txt', 'w');
 msg = sprintf("--- M1-A1 experiments on synthetic datasets ---\n");
 fprintf(msg); fprintf(logFile, msg);
 
@@ -101,7 +101,7 @@ end
 
 fclose(logFile);
 
-save(fullfile('src/M1-A1', 'M1_results.mat'), ...
+save(fullfile('results', 'M1_results.mat'), ...
     'dims', 'Ns', ...
     'residual_sgd', 'residual_relerr_sgd', 'times_sgd', ...
     'residual_lasso', 'residual_relerr_lasso', 'times_lasso');

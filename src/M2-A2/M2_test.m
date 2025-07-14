@@ -2,7 +2,7 @@ clear;
 rng(42);
 
 % File to save the output
-logFile = fopen('src/M2-A2/M2-test_output.txt', 'w');
+logFile = fopen('results/M2-test_output.txt', 'w');
 fprintf("\n--- M2-A2 experiments on synthetic datasets ---\n");
 fprintf(logFile, "--- M2-A2 experiments on synthetic datasets ---\n");
 
@@ -164,7 +164,7 @@ for f = 1:length(files)
 
 end
 
-save(fullfile('src/M2-A2', 'M2_results.mat'), 'dims', 'Ns', ...
+save(fullfile('results', 'M2_results.mat'), 'dims', 'Ns', ...
     'residual_qr', 'residual_relerr_qr', 'residual_grad_qr', 'reg_residual_qr', ...
     'times_qr', ...
     'residual_backslash', 'residual_relerr_backslash', ...

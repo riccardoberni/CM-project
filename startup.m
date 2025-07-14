@@ -4,6 +4,7 @@ addpath src/optimizer/QR/
 addpath src/optimizer/SGD/
 addpath src/optimizer/LASSO/
 addpath utils/
+addpath results/
 addpath src/M1-A1/
 addpath src/M1-A1/gridSearch/
 addpath src/M2-A2/

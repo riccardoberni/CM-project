@@ -16,29 +16,44 @@ classdef SGD < Optimizer
     function [W2, stats] = optimize(obj, A, Y)
       [m, n] = size(A);
       c = size(Y, 2);
-      W2 = randn(n, c) * 0.1;  
+      W2 = zeros(n, c);  
+      
       eta_0 = obj.lr;
-      max_iter = 20000;
+      max_iter = 1e5;
       tol = 1e-3;
-      d_prev = zeros(n, c);
+      D_prev = zeros(n, c);
+     
       err_trace = zeros(max_iter, 1);
+
       tic;
       for iter = 1:max_iter
-          E = A * W2 - Y;
+
+          % residual
+          E = A * W2 - Y; 
+
+          % subgradient
+          G = A' * E + obj.lambda;  
+          
+          % Deflected direction
+          D = obj.beta * G + (1 - obj.beta) * D_prev;
+
+          % Step size (learning rate scaling)
+          step = obj.lr / (norm(D, 'fro')^2 + 1e-8);
+          
+          % Update weights
+          W2 = W2 - step * D;
+
           res = norm(E, 'fro');
           rel_err = res / norm(Y, 'fro');
           err_trace(iter) = rel_err; % keep track of the error
-          if rel_err < tol
+          
+          % Criterio di arresto: subgradiente piccolo
+          if norm(G, 'fro') < tol
               break;
           end
-          grad = 2 * A' * E + obj.lambda * sign(W2); 
-          alpha_i = 1 / (1 + obj.beta * iter);
-          d = alpha_i * (-grad) + (1 - alpha_i) * d_prev;
-          d = d / norm(d, 'fro'); 
-          
-          eta = eta_0 / sqrt(iter);
-          W2 = W2 + eta * d;
-          d_prev = d; 
+                   
+          % Update memory
+          D_prev = D;       
       end
       elapsed = toc;
       stats.iterations = iter;

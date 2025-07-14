@@ -2,8 +2,8 @@ clear
 rng(42);
 
 % Plot folder
-if ~exist('src/M1-A1/plots', 'dir')
-    mkdir('src/M1-A1/plots');
+if ~exist('plots', 'dir')
+    mkdir('plots');
 end
 
 % File to save the output
@@ -12,7 +12,7 @@ msg = sprintf("--- M1-A1 param tuning on fixed problem ---\n");
 fprintf(msg); fprintf(logFile, msg);
 
 % Representative dataset for tuning
-datasetFile = 'datasets/syntethic-datasets/dataset_N1000_d50.mat';
+datasetFile = 'syntethic-datasets/dataset_N1000_d500.mat';
 
 % Data loader
 load(datasetFile, 'X', 'Y');
@@ -21,13 +21,13 @@ X = zscore(X);  % standardization
 [~, m] = size(Y);
 
 % Net fixed parameters
-numUnits = 100;
+numUnits = 500;
 actFunc = actfunctions.sigmoid;
 lambda = 1e-5;
 
 % Hyper-parameters values
-betas = [0.5, 0.6, 0.65, 0.7, 0.8, 0.9];
-lrs = [1e-4, 1e-3, 1e-2];
+betas = [0.5, 0.6, 0.7, 0.8, 0.9];
+lrs = [1e-4, 1e-3];
 
 bestParams = struct();
 bestScore = Inf;
@@ -90,11 +90,11 @@ fprintf(logFile, "Iterations: %d\n", bestParams.iterations);
 
 fclose(logFile);
 
-plot(bestParams.ErrorTrace);
-xlabel('Iteration');
-ylabel('Relative Error');
-title('DSM Convergence');
-grid on;
-saveas(gcf, fullfile("src/M1-A1/plots/", 'DSM_convergence.png'));
+% plot(bestParams.ErrorTrace);
+% xlabel('Iteration');
+% ylabel('Relative Error');
+% title('DSM Convergence');
+% grid on;
+% saveas(gcf, fullfile("src/M1-A1/plots/", 'DSM_convergence.png'));
 
 save('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');

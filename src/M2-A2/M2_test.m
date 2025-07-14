@@ -6,7 +6,7 @@ logFile = fopen('results/M2-test_output.txt', 'w');
 fprintf("\n--- M2-A2 experiments on synthetic datasets ---\n");
 fprintf(logFile, "--- M2-A2 experiments on synthetic datasets ---\n");
 
-dataset_folder = 'datasets/syntethic-datasets';
+dataset_folder = 'syntethic-datasets';
 files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
 % Fixed ELM parameters

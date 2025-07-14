@@ -1,51 +1,61 @@
 --- M1-A1 experiments on synthetic datasets ---
 
+==> File: dataset_N1000_d5.mat
+--- SGD ---
+Residual: 3.3205e+01
+Relative error: 6.0654e-01
+Training time: 2.9395e+00
+--- LASSO ---
+Residual: 2.8115e+02
+Relative error: 5.1356e+00
+Training time: 1.5397e-01
+
 ==> File: dataset_N1000_d50.mat
 --- SGD ---
-Residual: 4.9351e+01
-Relative error: 9.0147e-01
-Training time: 2.7497e+00
+Residual: 5.1979e+01
+Relative error: 9.4948e-01
+Training time: 2.7736e+00
 --- LASSO ---
-Residual: 4.7763e+01
-Relative error: 8.7247e-01
-Training time: 2.0367e-01
+Residual: 4.7879e+01
+Relative error: 8.7458e-01
+Training time: 3.5069e-02
 
 ==> File: dataset_N1000_d500.mat
 --- SGD ---
-Residual: 5.1521e+01
-Relative error: 9.4111e-01
-Training time: 2.5740e+00
+Residual: 8.8536e+01
+Relative error: 1.6172e+00
+Training time: 2.7496e+00
 --- LASSO ---
-Residual: 5.1304e+01
-Relative error: 9.3715e-01
-Training time: 5.5291e-02
+Residual: 5.1396e+01
+Relative error: 9.3882e-01
+Training time: 2.0249e-02
 
 ==> File: dataset_N100_d5.mat
 --- SGD ---
-Residual: 1.0593e+01
-Relative error: 6.1466e-01
-Training time: 2.2973e-01
+Residual: 8.7160e+00
+Relative error: 5.0576e-01
+Training time: 5.1805e-01
 --- LASSO ---
-Residual: 1.0978e+02
-Relative error: 6.3702e+00
-Training time: 3.2229e-01
+Residual: 5.4227e+01
+Relative error: 3.1466e+00
+Training time: 2.1357e-01
 
 ==> File: dataset_N100_d50.mat
 --- SGD ---
-Residual: 1.3018e+01
-Relative error: 7.5540e-01
-Training time: 2.1771e-01
+Residual: 4.5932e+00
+Relative error: 2.6653e-01
+Training time: 5.2188e-01
 --- LASSO ---
-Residual: 1.0971e+01
-Relative error: 6.3658e-01
-Training time: 2.9910e-01
+Residual: 8.8627e+00
+Relative error: 5.1427e-01
+Training time: 4.3016e-01
 
 ==> File: dataset_N100_d500.mat
 --- SGD ---
-Residual: 1.2515e+01
-Relative error: 7.2617e-01
-Training time: 1.9853e-01
+Residual: 6.2538e+00
+Relative error: 3.6288e-01
+Training time: 6.0602e-01
 --- LASSO ---
-Residual: 6.7624e+00
-Relative error: 3.9239e-01
-Training time: 4.2029e-01
+Residual: 6.3086e+00
+Relative error: 3.6606e-01
+Training time: 3.0568e-01

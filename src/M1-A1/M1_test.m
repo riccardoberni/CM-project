@@ -7,7 +7,7 @@ msg = sprintf("--- M1-A1 experiments on synthetic datasets ---\n");
 fprintf(msg); fprintf(logFile, msg);
 
 % Dataset 
-dataset_folder = 'datasets/syntethic-datasets';
+dataset_folder = 'syntethic-datasets';
 files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
 % Fixed ELM parameters
@@ -19,8 +19,8 @@ lambda = 1e-5;
 
 % Tuned hyper-parameters
 load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
-beta = bestParams.beta;
-lr = bestParams.learningRate;
+beta = 0.5;
+lr = 1e-02;
 
 % Results inizialization
 dims = []; Ns = [];
@@ -28,7 +28,7 @@ residual_sgd = []; residual_lasso = [];
 residual_relerr_sgd = []; residual_relerr_lasso = [];
 times_sgd = []; times_lasso = [];
 
-for f = 5:length(files)
+for f = 4:length(files)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
@@ -85,10 +85,10 @@ for f = 5:length(files)
     residual_l = norm(predY_lasso - Y, 'fro');
     rel_error_l = residual_l / norm(Y, 'fro');
 
-    fprintf("--- LASSO ---\n");
-    fprintf("Residual: %.4e\n", residual_l);
-    fprintf("Relative error: %.4e\n", rel_error_l);
-    fprintf("Training time: %.4e\n", trainTime_lasso);
+    % fprintf("--- LASSO ---\n");
+    % fprintf("Residual: %.4e\n", residual_l);
+    % fprintf("Relative error: %.4e\n", rel_error_l);
+    % fprintf("Training time: %.4e\n", trainTime_lasso);
     fprintf(logFile,"--- LASSO ---\n");
     fprintf(logFile,"Residual: %.4e\n", residual_l);
     fprintf(logFile,"Relative error: %.4e\n", rel_error_l);
@@ -107,5 +107,3 @@ save(fullfile('results', 'M1_results.mat'), ...
     'residual_lasso', 'residual_relerr_lasso', 'times_lasso');
 
 fprintf("\n✅ Results saved in src/M1-A1/M1_results.mat\n");
-
-

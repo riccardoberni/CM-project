@@ -14,12 +14,11 @@ classdef SGD < Optimizer
       obj.lr = lr;
     end
     function [W2, stats] = optimize(obj, A, Y)
-      [m, n] = size(A);
+      [~, n] = size(A);
       c = size(Y, 2);
       W2 = zeros(n, c);  
-      
-      eta_0 = obj.lr;
-      max_iter = 1e5;
+
+      max_iter = 2e5;
       tol = 1e-3;
       D_prev = zeros(n, c);
      
@@ -32,13 +31,13 @@ classdef SGD < Optimizer
           E = A * W2 - Y; 
 
           % subgradient
-          G = A' * E + obj.lambda;  
+          G = 2 * (A' * E) + obj.lambda * sign(W2);
           
           % Deflected direction
           D = obj.beta * G + (1 - obj.beta) * D_prev;
 
           % Step size (learning rate scaling)
-          step = obj.lr / (norm(D, 'fro')^2 + 1e-8);
+          step = obj.lr/ (norm(D, 'fro')^2 + 1e-8);
           
           % Update weights
           W2 = W2 - step * D;
@@ -48,10 +47,10 @@ classdef SGD < Optimizer
           err_trace(iter) = rel_err; % keep track of the error
           
           % Criterio di arresto: subgradiente piccolo
-          if norm(G, 'fro') < tol
+          if rel_err < tol || norm(D, 'fro') < 1e-4
               break;
           end
-                   
+
           % Update memory
           D_prev = D;       
       end
@@ -62,6 +61,12 @@ classdef SGD < Optimizer
       stats.time = elapsed;
       stats.converged = (rel_err < tol);
       stats.error_trace = err_trace(1:iter);
+      figure;
+      semilogy(err_trace(1:iter));
+      xlabel('Iterazione');
+      ylabel('Errore relativo (log)');
+      title('Convergenza del metodo subgradiente');
+      grid on;
     end
   end
 end

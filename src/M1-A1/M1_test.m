@@ -3,7 +3,7 @@ rng(42);
 
 % File to save the output
 logFile = fopen('results/M1-test_output.txt', 'w');
-msg = sprintf("--- M1-A1 experiments on synthetic datasets ---\n");
+msg = sprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
 fprintf(msg); fprintf(logFile, msg);
 
 % Dataset 
@@ -19,16 +19,30 @@ lambda = 1e-5;
 
 % Tuned hyper-parameters
 load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
-beta = 0.5;
+beta = 0.9;
 lr = 1e-02;
+
+fprintf("numUnits: %d\n", numUnits);
+fprintf("lambda: %d\n", lambda);
+fprintf("beta: %d\n", beta);
+fprintf("lr: %d\n", lr);
+fprintf(logFile,"numUnits: %d\n", numUnits);
+fprintf(logFile,"lambda: %d\n", lambda);
+fprintf(logFile,"beta: %d\n", beta);
+fprintf(logFile,"lr: %d\n", lr);
 
 % Results inizialization
 dims = []; Ns = [];
 residual_sgd = []; residual_lasso = [];
 residual_relerr_sgd = []; residual_relerr_lasso = [];
 times_sgd = []; times_lasso = [];
+% Results table
+results = table('Size', [0, 7], ...
+               'VariableTypes', {'double', 'double', 'string', 'double', 'double', 'double', 'double'}, ...
+               'VariableNames', {'N', 'd', 'Method','Residual','RelError', 'W2Norm', 'Time'});
 
-for f = 4:length(files)
+optim_sgd = SGD(lambda, beta, lr);
+for f = 1:length(files)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
@@ -37,8 +51,8 @@ for f = 4:length(files)
     
     % Dataset loader
     file_path = fullfile(dataset_folder, files(f).name);
-    fprintf("\n==> File: %s\n", files(f).name);
-    fprintf(logFile, "\n==> File: %s\n", files(f).name);
+    fprintf("\n==> File: %s", files(f).name);
+    fprintf(logFile, "\n==> File: %s", files(f).name);
     load(file_path, 'X', 'Y');
 
     % Normalization
@@ -51,7 +65,6 @@ for f = 4:length(files)
     outputSize = size(Y, 2);
 
     % ---------------------------- SGD ----------------------------
-    optim_sgd = SGD(lambda, beta, lr);
     net_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
     tic;
     net_sgd = net_sgd.fit(X, Y);
@@ -61,11 +74,11 @@ for f = 4:length(files)
     residual_s = norm(predY_sgd - Y, 'fro');
     rel_error_s = residual_s / norm(Y, 'fro');
     
-    fprintf("--- SGD ---\n"); 
-    fprintf("Residual: %.4e\n", residual_s);
-    fprintf("Relative error: %.4e\n", rel_error_s);
-    fprintf("Training time: %.4e\n", trainTime_sgd);
-    fprintf(logFile,"--- SGD ---\n");
+    % fprintf("\n--- SGD ---\n"); 
+    % fprintf("Residual: %.4e\n", residual_s);
+    % fprintf("Relative error: %.4e\n", rel_error_s);
+    % fprintf("Training time: %.4e\n", trainTime_sgd);
+    fprintf(logFile,"\n--- SGD ---\n");
     fprintf(logFile,"Residual: %.4e\n", residual_s);
     fprintf(logFile,"Relative error: %.4e\n", rel_error_s);
     fprintf(logFile,"Training time: %.4e\n", trainTime_sgd);
@@ -73,6 +86,7 @@ for f = 4:length(files)
     residual_sgd(end+1) = residual_s;
     residual_relerr_sgd(end+1) = rel_error_s;
     times_sgd(end+1) = trainTime_sgd;
+    results = [results; {N, d, 'SGD', residual_s, rel_error_s, norm(net_sgd.W2, 'fro'), trainTime_sgd}];
 
     % ---------------------------- LASSO ----------------------------
     laso_solv = LassoSolver(lambda);
@@ -97,13 +111,21 @@ for f = 4:length(files)
     residual_lasso(end+1) = residual_l;
     residual_relerr_lasso(end+1) = rel_error_l;
     times_lasso(end+1) = trainTime_lasso;
+    % results = [results; {N, d,  'LASSO', residual_l, rel_error_l, norm(net_lasso.W2, 'fro'), trainTime_lasso}];
 end
 
+fprintf("\n\n=== RESULTS ===\n");
+disp(results);
+fprintf(logFile, "\n=== RESULTS ===\n");
+results_str = evalc('disp(results)');
+fprintf(logFile, '%s\n', results_str);
 fclose(logFile);
 
 save(fullfile('results', 'M1_results.mat'), ...
-    'dims', 'Ns', ...
+    'dims', 'Ns', 'numUnits', ...
     'residual_sgd', 'residual_relerr_sgd', 'times_sgd', ...
-    'residual_lasso', 'residual_relerr_lasso', 'times_lasso');
+    'residual_lasso', 'residual_relerr_lasso', 'times_lasso', ...
+    'results');
 
-fprintf("\n✅ Results saved in src/M1-A1/M1_results.mat\n");
+
+fprintf("\n✅ Results saved in src/M1-A1/M1_results.mat");

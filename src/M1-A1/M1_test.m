@@ -12,7 +12,7 @@ files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
 % Fixed ELM parameters
 numUnits = 100;
-actFunc = actfunctions.sigmoid;
+actFunc = actfunctions.tanh;
 
 % Fixed hyper-parameters
 lambda = 1e-5;
@@ -42,7 +42,7 @@ results = table('Size', [0, 7], ...
                'VariableNames', {'N', 'd', 'Method','Residual','RelError', 'W2Norm', 'Time'});
 
 optim_sgd = SGD(lambda, beta, lr);
-for f = 1:length(files)
+for f = 4:length(files)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
@@ -89,28 +89,28 @@ for f = 1:length(files)
     results = [results; {N, d, 'SGD', residual_s, rel_error_s, norm(net_sgd.W2, 'fro'), trainTime_sgd}];
 
     % ---------------------------- LASSO ----------------------------
-    laso_solv = LassoSolver(lambda);
-    net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
-    tic;
-    net_lasso = net_lasso.fit(X,Y);
-    trainTime_lasso = toc;
-
-    predY_lasso = net_lasso.predict(X);
-    residual_l = norm(predY_lasso - Y, 'fro');
-    rel_error_l = residual_l / norm(Y, 'fro');
+    % laso_solv = LassoSolver(lambda);
+    % net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
+    % tic;
+    % net_lasso = net_lasso.fit(X,Y);
+    % trainTime_lasso = toc;
+    % 
+    % predY_lasso = net_lasso.predict(X);
+    % residual_l = norm(predY_lasso - Y, 'fro');
+    % rel_error_l = residual_l / norm(Y, 'fro');
 
     % fprintf("--- LASSO ---\n");
     % fprintf("Residual: %.4e\n", residual_l);
     % fprintf("Relative error: %.4e\n", rel_error_l);
     % fprintf("Training time: %.4e\n", trainTime_lasso);
-    fprintf(logFile,"--- LASSO ---\n");
-    fprintf(logFile,"Residual: %.4e\n", residual_l);
-    fprintf(logFile,"Relative error: %.4e\n", rel_error_l);
-    fprintf(logFile,"Training time: %.4e\n", trainTime_lasso);
-
-    residual_lasso(end+1) = residual_l;
-    residual_relerr_lasso(end+1) = rel_error_l;
-    times_lasso(end+1) = trainTime_lasso;
+    % fprintf(logFile,"--- LASSO ---\n");
+    % fprintf(logFile,"Residual: %.4e\n", residual_l);
+    % fprintf(logFile,"Relative error: %.4e\n", rel_error_l);
+    % fprintf(logFile,"Training time: %.4e\n", trainTime_lasso);
+    % 
+    % residual_lasso(end+1) = residual_l;
+    % residual_relerr_lasso(end+1) = rel_error_l;
+    % times_lasso(end+1) = trainTime_lasso;
     % results = [results; {N, d,  'LASSO', residual_l, rel_error_l, norm(net_lasso.W2, 'fro'), trainTime_lasso}];
 end
 

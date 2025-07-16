@@ -6,6 +6,12 @@ noise = 0.05;
 train_ratio = 0.8;
 seed = 42;
 
+% output folder
+output_folder = 'syntethic-datasets';
+if ~exist(output_folder, 'dir')
+    mkdir(output_folder);
+end
+
 % For all combinations
 for i = 1:length(Ns)
     for j = 1:length(ds)
@@ -30,7 +36,6 @@ for i = 1:length(Ns)
 
         % ----------------------------
         % Save in 'dataset'
-        output_folder = 'datasets/syntethic-datasets';
         filename = sprintf('%s/dataset_N%d_d%d.mat', output_folder, N, d);
         save(filename, 'X', 'Y');
 

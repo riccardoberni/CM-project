@@ -21,6 +21,12 @@ classdef actfunctions
       
     end
 
+    function dict = tanh()
+      dict = struct('name', 'tanh', ...
+                    'func', @(x) tanh(x), ...
+                    'deriv', @(x) 1 - tanh(x).^2);
+    end
+
   end
 
 end

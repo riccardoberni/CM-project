@@ -31,13 +31,15 @@ classdef SGD < Optimizer
           E = A * W2 - Y; 
 
           % subgradient
-          G = 2 * (A' * E) + obj.lambda * sign(W2);
-          
+          epsilon = 1e-4;
+          G = 2 * (A' * E) + obj.lambda * W2 ./ sqrt(W2.^2 + epsilon);
+
           % Deflected direction
           D = obj.beta * G + (1 - obj.beta) * D_prev;
 
           % Step size (learning rate scaling)
-          step = obj.lr/ (norm(D, 'fro')^2 + 1e-8);
+          normD2 = norm(D, 'fro')^2 + 1e-8;
+          step = min(obj.lr / normD2, 1e-2);
           
           % Update weights
           W2 = W2 - step * D;

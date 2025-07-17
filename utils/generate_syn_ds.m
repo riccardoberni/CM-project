@@ -22,6 +22,7 @@ for i = 1:length(Ns)
         % Dataset generation
         rng(seed);  
         X = 2 * rand(N, d) - 1;  
+        X = (X - mean(X)) ./ std(X);
 
         % Multivariate output  (x, y, z)
         W_true = randn(d, 3);

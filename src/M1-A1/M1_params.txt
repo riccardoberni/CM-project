@@ -1,0 +1,6 @@
+numUnits = 1500
+maxIter = 400000
+lambda = 0.15
+beta = 0.90
+lr = 0.01
+

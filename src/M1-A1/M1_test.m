@@ -3,45 +3,45 @@ rng(42);
 
 % File to save the output
 logFile = fopen('results/M1-test_output.txt', 'w');
-msg = sprintf("\n--- M1-A1 experiments on synthetic datasets ---\n");
-fprintf(msg); fprintf(logFile, msg);
 
-% Dataset 
-dataset_folder = 'syntethic-datasets';
-files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
+params = extract_params();
 
 % Fixed ELM parameters
-numUnits = 100;
+numUnits = params.numUnits;
 actFunc = actfunctions.tanh;
 
 % Fixed hyper-parameters
-lambda = 1e-5;
+lambda = params.lambda;
+maxIter = params.maxIter;
 
+%r Run grid search
+M1_gs(lambda);
 % Tuned hyper-parameters
 load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
-beta = 0.9;
-lr = 1e-02;
-
-fprintf("numUnits: %d\n", numUnits);
-fprintf("lambda: %d\n", lambda);
-fprintf("beta: %d\n", beta);
-fprintf("lr: %d\n", lr);
-fprintf(logFile,"numUnits: %d\n", numUnits);
-fprintf(logFile,"lambda: %d\n", lambda);
-fprintf(logFile,"beta: %d\n", beta);
-fprintf(logFile,"lr: %d\n", lr);
+beta = bestParams.beta;
+lr = bestParams.lr;
 
 % Results inizialization
 dims = []; Ns = [];
 residual_sgd = []; residual_lasso = [];
 residual_relerr_sgd = []; residual_relerr_lasso = [];
 times_sgd = []; times_lasso = [];
+
 % Results table
 results = table('Size', [0, 7], ...
                'VariableTypes', {'double', 'double', 'string', 'double', 'double', 'double', 'double'}, ...
                'VariableNames', {'N', 'd', 'Method','Residual','RelError', 'W2Norm', 'Time'});
 
-optim_sgd = SGD(lambda, beta, lr);
+% optimizers
+optim_sgd = SGD(lambda, beta, lr, maxIter);
+% laso_solv = LassoSolver(lambda);
+
+% Datasets 
+dataset_folder = 'syntethic-datasets';
+files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
+
+msg = sprintf("\n--- M1-A1 experiments on synthetic datasets ---");
+fprintf(msg); fprintf(logFile, msg);
 for f = 4:length(files)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
@@ -89,7 +89,6 @@ for f = 4:length(files)
     results = [results; {N, d, 'SGD', residual_s, rel_error_s, norm(net_sgd.W2, 'fro'), trainTime_sgd}];
 
     % ---------------------------- LASSO ----------------------------
-    % laso_solv = LassoSolver(lambda);
     % net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
     % tic;
     % net_lasso = net_lasso.fit(X,Y);
@@ -114,18 +113,27 @@ for f = 4:length(files)
     % results = [results; {N, d,  'LASSO', residual_l, rel_error_l, norm(net_lasso.W2, 'fro'), trainTime_lasso}];
 end
 
-fprintf("\n\n=== RESULTS ===\n");
-disp(results);
-fprintf(logFile, "\n=== RESULTS ===\n");
-results_str = evalc('disp(results)');
-fprintf(logFile, '%s\n', results_str);
-fclose(logFile);
-
 save(fullfile('results', 'M1_results.mat'), ...
     'dims', 'Ns', 'numUnits', ...
     'residual_sgd', 'residual_relerr_sgd', 'times_sgd', ...
     'residual_lasso', 'residual_relerr_lasso', 'times_lasso', ...
     'results');
 
+fprintf("\n\nnumUnits: %d\n", numUnits);
+fprintf("maxIter: %d\n", maxIter);
+fprintf("lambda: %.1e\n", lambda);
+fprintf("beta: %.2f\n", beta);
+fprintf("lr: %.2f\n", lr);
+fprintf(logFile,"numUnits: %d\n", numUnits);
+fprintf(logFile, "maxIter: %d\n", maxIter);
+fprintf(logFile,"lambda: %.2e\n", lambda);
+fprintf(logFile,"beta: %.2f\n", beta);
+fprintf(logFile,"lr: %.2f\n", lr);
+fprintf("\n=== RESULTS ===\n");
+disp(results);
+fprintf(logFile, "\n=== RESULTS ===\n");
+results_str = evalc('disp(results)');
+fprintf(logFile, '%s\n', results_str);
+fprintf("✅ Results saved in src/M1-A1/M1_results.mat\n");
 
-fprintf("\n✅ Results saved in src/M1-A1/M1_results.mat");
+fclose(logFile);

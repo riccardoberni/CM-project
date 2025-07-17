@@ -1,55 +1,9 @@
 
 --- M1-A1 experiments on synthetic datasets ---
-numUnits: 100
-lambda: 1.000000e-05
-beta: 9.000000e-01
-lr: 1.000000e-02
-
 ==> File: dataset_N1000_d5.mat
 --- SGD ---
-Residual: 7.1091e+01
-Relative error: 1.2986e+00
-Training time: 6.2270e+00
+Residual: 5.0960e+01
+Relative error: 9.3085e-01
+Training time: 2.3191e+02
 
 ==> File: dataset_N1000_d50.mat
---- SGD ---
-Residual: 6.2941e+01
-Relative error: 1.1497e+00
-Training time: 5.9414e+00
-
-==> File: dataset_N1000_d500.mat
---- SGD ---
-Residual: 6.3195e+01
-Relative error: 1.1543e+00
-Training time: 5.6141e+00
-
-==> File: dataset_N100_d5.mat
---- SGD ---
-Residual: 6.4142e+00
-Relative error: 3.7219e-01
-Training time: 1.5577e+00
-
-==> File: dataset_N100_d50.mat
---- SGD ---
-Residual: 4.9319e+00
-Relative error: 2.8618e-01
-Training time: 1.4221e+00
-
-==> File: dataset_N100_d500.mat
---- SGD ---
-Residual: 6.1414e+00
-Relative error: 3.5636e-01
-Training time: 1.3763e+00
-
-=== RESULTS ===
-     <strong>N</strong>       <strong>d</strong>     <strong>Method</strong>    <strong>Residual</strong>    <strong>RelError</strong>    <strong>W2Norm</strong>     <strong>Time</strong> 
-    <strong>____</strong>    <strong>___</strong>    <strong>______</strong>    <strong>________</strong>    <strong>________</strong>    <strong>______</strong>    <strong>______</strong>
-
-    1000      5    "SGD"      71.091      1.2986     2.4934     6.227
-    1000     50    "SGD"      62.941      1.1497     2.1505    5.9414
-    1000    500    "SGD"      63.195      1.1543     1.8882    5.6141
-     100      5    "SGD"      6.4142     0.37219     41.098    1.5577
-     100     50    "SGD"      4.9319     0.28618     32.501    1.4221
-     100    500    "SGD"      6.1414     0.35636     20.405    1.3763
-
-

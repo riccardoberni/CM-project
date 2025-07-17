@@ -6,33 +6,35 @@ classdef SGD < Optimizer
     lambda
     beta
     lr
+    maxIter
   end
   methods
-    function obj = SGD(lambda, beta, lr)
+    function obj = SGD(lambda, beta, lr, maxIter)
       obj.lambda = lambda;
       obj.beta = beta;
       obj.lr = lr;
+      obj.maxIter = maxIter;
     end
     function [W2, stats] = optimize(obj, A, Y)
       [~, n] = size(A);
       c = size(Y, 2);
       W2 = zeros(n, c);  
 
-      max_iter = 2e5;
-      tol = 1e-3;
+      tol = 1e-2;
       D_prev = zeros(n, c);
      
-      err_trace = zeros(max_iter, 1);
+      err_trace = zeros(obj.maxIter, 1);
 
       tic;
-      for iter = 1:max_iter
+      for iter = 1:obj.maxIter
 
           % residual
           E = A * W2 - Y; 
 
           % subgradient
-          epsilon = 1e-4;
-          G = 2 * (A' * E) + obj.lambda * W2 ./ sqrt(W2.^2 + epsilon);
+          G = 2 * (A' * E) + obj.lambda * sign(W2);
+          % epsilon = 1e-4;
+          % G = 2 * (A' * E) + obj.lambda * W2 ./ sqrt(W2.^2 + epsilon);
 
           % Deflected direction
           D = obj.beta * G + (1 - obj.beta) * D_prev;
@@ -63,12 +65,12 @@ classdef SGD < Optimizer
       stats.time = elapsed;
       stats.converged = (rel_err < tol);
       stats.error_trace = err_trace(1:iter);
-      figure;
-      semilogy(err_trace(1:iter));
-      xlabel('Iterazione');
-      ylabel('Errore relativo (log)');
-      title('Convergenza del metodo subgradiente');
-      grid on;
+      % figure;
+      % semilogy(err_trace(1:iter));
+      % xlabel('Iterazione');
+      % ylabel('Errore relativo (log)');
+      % title('SGD convergence');
+      % grid on;
     end
   end
 end

@@ -65,12 +65,6 @@ classdef SGD < Optimizer
       stats.time = elapsed;
       stats.converged = (rel_err < tol);
       stats.error_trace = err_trace(1:iter);
-      % figure;
-      % semilogy(err_trace(1:iter));
-      % xlabel('Iterazione');
-      % ylabel('Errore relativo (log)');
-      % title('SGD convergence');
-      % grid on;
     end
   end
 end

@@ -1,9 +1,3 @@
 
 --- M1-A1 experiments on synthetic datasets ---
-==> File: dataset_N1000_d5.mat
---- SGD ---
-Residual: 5.0960e+01
-Relative error: 9.3085e-01
-Training time: 2.3191e+02
-
-==> File: dataset_N1000_d50.mat
+==> File: dataset_N10000_d5.mat

@@ -1,5 +1,5 @@
 function M1_gs(lambda)
-  msg = sprintf("\n--- M1-A1 Grid Search on synthetic datasets ---");
+  fprintf("\n--- M1-A1 Grid Search on synthetic datasets ---");
   % Dataset 
   dataset_folder = 'syntethic-datasets';
   files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
@@ -47,7 +47,7 @@ function M1_gs(lambda)
         outputSize = size(Y, 2);
     
         % ---------------------------- SGD ----------------------------
-        net_sgd = ELM(inputSize, 500, outputSize, actfunctions.tanh, optim_sgd);
+        net_sgd = ELM(inputSize, 100, outputSize, actfunctions.tanh, optim_sgd);
         tic;
         net_sgd = net_sgd.fit(X, Y);
         trainTime_sgd = toc;
@@ -71,11 +71,10 @@ function M1_gs(lambda)
           bestParams.lr = lr;
           bestParams.beta = beta;
       end
-      break
     end
-    break
   end
   save('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
-  disp(bestParams);
-  fprintf("bestParams saved\n");
+  fprintf("Best params:\n");
+  disp(bestParams);  
+  fprintf("\nBest rel_error: %.2e", bestScore);
 end

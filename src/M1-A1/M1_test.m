@@ -14,12 +14,18 @@ actFunc = actfunctions.tanh;
 lambda = params.lambda;
 maxIter = params.maxIter;
 
-%r Run grid search
-M1_gs(lambda);
-% Tuned hyper-parameters
-load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
-beta = bestParams.beta;
-lr = bestParams.lr;
+% Run grid search?
+if params.gs == 1
+  M1_gs(lambda);
+  % Tuned hyper-parameters
+  load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
+  beta = bestParams.beta;
+  lr = bestParams.lr;
+else
+  % Fixed hyper-parameters
+  beta = params.beta;
+  lr = params.lr;
+end
 
 % Results inizialization
 dims = []; Ns = [];
@@ -42,7 +48,7 @@ files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
 msg = sprintf("\n--- M1-A1 experiments on synthetic datasets ---");
 fprintf(msg); fprintf(logFile, msg);
-for f = 4:length(files)
+for f = 1:length(files)
     tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
     N = str2double(tokens{1}{1});
     d = str2double(tokens{1}{2});
@@ -67,7 +73,7 @@ for f = 4:length(files)
     % ---------------------------- SGD ----------------------------
     net_sgd = ELM(inputSize, numUnits, outputSize, actFunc, optim_sgd);
     tic;
-    net_sgd = net_sgd.fit(X, Y);
+    [net_sgd, stats] = net_sgd.fit(X, Y);
     trainTime_sgd = toc;
 
     predY_sgd = net_sgd.predict(X);
@@ -87,7 +93,13 @@ for f = 4:length(files)
     residual_relerr_sgd(end+1) = rel_error_s;
     times_sgd(end+1) = trainTime_sgd;
     results = [results; {N, d, 'SGD', residual_s, rel_error_s, norm(net_sgd.W2, 'fro'), trainTime_sgd}];
-
+    
+    figure;
+    semilogy(stats.error_trace);
+    xlabel('Iteration');
+    ylabel('Rel Error (log)');
+    title(sprintf('SGD convergence for n=%d an d=%d', N , d));
+    grid on;
     % ---------------------------- LASSO ----------------------------
     % net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
     % tic;
@@ -134,6 +146,6 @@ disp(results);
 fprintf(logFile, "\n=== RESULTS ===\n");
 results_str = evalc('disp(results)');
 fprintf(logFile, '%s\n', results_str);
-fprintf("✅ Results saved in src/M1-A1/M1_results.mat\n");
+fprintf("✅ Results saved in src/M1-A1/M1_results.mat\n\n");
 
 fclose(logFile);

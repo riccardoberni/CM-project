@@ -20,12 +20,13 @@ if params.gs == 1
   % Tuned hyper-parameters
   load('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
   beta = bestParams.beta;
-  lr = bestParams.lr;
+  lr = bestParams.lr;  
 else
   % Fixed hyper-parameters
   beta = params.beta;
   lr = params.lr;
 end
+fprintf(logFile, "Best params: \n  beta=%.2e\n  lr=%.2e\n", beta, lr);
 
 % Results inizialization
 dims = []; Ns = [];
@@ -43,7 +44,8 @@ optim_sgd = SGD(lambda, beta, lr, maxIter);
 % laso_solv = LassoSolver(lambda);
 
 % Datasets 
-dataset_folder = 'syntethic-datasets';
+%dataset_folder = 'datasets/syntethic-datasets';
+dataset_folder = 'datasets/easy-datasets';
 files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
 msg = sprintf("\n--- M1-A1 experiments on synthetic datasets ---");
@@ -93,7 +95,7 @@ for f = 1:length(files)
     residual_relerr_sgd(end+1) = rel_error_s;
     times_sgd(end+1) = trainTime_sgd;
     results = [results; {N, d, 'SGD', residual_s, rel_error_s, norm(net_sgd.W2, 'fro'), trainTime_sgd}];
-    
+
     figure;
     semilogy(stats.error_trace);
     xlabel('Iteration');
@@ -133,19 +135,25 @@ save(fullfile('results', 'M1_results.mat'), ...
 
 fprintf("\n\nnumUnits: %d\n", numUnits);
 fprintf("maxIter: %d\n", maxIter);
-fprintf("lambda: %.1e\n", lambda);
+fprintf("lambda: %.6e\n", lambda);
 fprintf("beta: %.2f\n", beta);
-fprintf("lr: %.2f\n", lr);
-fprintf(logFile,"numUnits: %d\n", numUnits);
+fprintf("lr: %.5f\n", lr);
+fprintf(logFile,"\nnumUnits: %d\n", numUnits);
 fprintf(logFile, "maxIter: %d\n", maxIter);
 fprintf(logFile,"lambda: %.2e\n", lambda);
 fprintf(logFile,"beta: %.2f\n", beta);
-fprintf(logFile,"lr: %.2f\n", lr);
+fprintf(logFile,"lr: %.5f\n", lr);
 fprintf("\n=== RESULTS ===\n");
 disp(results);
 fprintf(logFile, "\n=== RESULTS ===\n");
-results_str = evalc('disp(results)');
-fprintf(logFile, '%s\n', results_str);
+header = sprintf('%6s\t%4s\t%8s\t%10s\t%10s\t%10s\t%8s', ...
+    'N', 'd', 'Method', 'Residual', 'RelError', 'W2Norm', 'Time');
+fprintf(logFile, '%s\n', header);
+for i = 1:height(results)
+    fprintf(logFile, '%6d\t%4d\t%8s\t%10.4f\t%10.5f\t%10.4f\t%8.4f\n', ...
+        results.N(i), results.d(i), results.Method{i}, ...
+        results.Residual(i), results.RelError(i), ...
+        results.W2Norm(i), results.Time(i));
+end
 fprintf("✅ Results saved in src/M1-A1/M1_results.mat\n\n");
-
 fclose(logFile);

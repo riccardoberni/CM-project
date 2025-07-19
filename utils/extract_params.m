@@ -22,7 +22,7 @@ function params = extract_params(filename)
             continue;
         end
 
-        tokens = regexp(line, '(\w+)\s*=\s*([-\d.]+)', 'tokens');
+        tokens = regexp(line, '(\w+)\s*=\s*(-?\d*\.?\d+(?:[eE][-+]?\d+)?)', 'tokens');
         if ~isempty(tokens)
             key = tokens{1}{1};
             value = str2double(tokens{1}{2});

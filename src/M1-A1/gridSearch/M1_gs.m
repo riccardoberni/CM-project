@@ -1,12 +1,13 @@
 function M1_gs(lambda)
   fprintf("\n--- M1-A1 Grid Search on synthetic datasets ---");
   % Dataset 
-  dataset_folder = 'syntethic-datasets';
+  %dataset_folder = 'datasets/syntethic-datasets';
+  dataset_folder = 'datasets/easy-datasets';
   files = dir(fullfile(dataset_folder, 'dataset_N*_d*.mat'));
 
   % Hyper-parameters values
-  betas = [0.5, 0.7, 0.9, 0.99];
-  lrs = [1e-3, 1e-2, 1e-1];
+  betas = [0.3, 0.5, 0.7, 0.9];
+  lrs = [0.05, 1e-3, 1e-2];
 
   bestParams = struct();
   bestScore = Inf;
@@ -25,7 +26,7 @@ function M1_gs(lambda)
                'VariableTypes', {'double', 'double', 'string', 'double', 'double', 'double', 'double'}, ...
                'VariableNames', {'N', 'd', 'Method','Residual','RelError', 'W2Norm', 'Time'});
       optim_sgd = SGD(lambda, beta, lr, 200000);
-      for f = 4:length(files)
+      for f = 1:length(files)
         tokens = regexp(files(f).name, 'dataset_N(\d+)_d(\d+)\.mat', 'tokens');
         N = str2double(tokens{1}{1});
         d = str2double(tokens{1}{2});
@@ -76,5 +77,5 @@ function M1_gs(lambda)
   save('src/M1-A1/gridSearch/M1_bestParams.mat', 'bestParams');
   fprintf("Best params:\n");
   disp(bestParams);  
-  fprintf("\nBest rel_error: %.2e", bestScore);
+  fprintf("Best rel_error: %.2e\n", bestScore);
 end

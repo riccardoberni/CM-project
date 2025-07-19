@@ -18,9 +18,9 @@ classdef SGD < Optimizer
     function [W2, stats] = optimize(obj, A, Y)
       [~, n] = size(A);
       c = size(Y, 2);
-      W2 = zeros(n, c);  
+      W2 = randn(n, c) * 1e-2; 
 
-      tol = 1e-2;
+      tol = 1e-3;
       D_prev = zeros(n, c);
      
       err_trace = zeros(obj.maxIter, 1);
@@ -40,8 +40,8 @@ classdef SGD < Optimizer
           D = obj.beta * G + (1 - obj.beta) * D_prev;
 
           % Step size (learning rate scaling)
-          normD2 = norm(D, 'fro')^2 + 1e-8;
-          step = min(obj.lr / normD2, 1e-2);
+          normD2 = norm(D, 'fro') + 1e-8; % +1e8 avoids division by 0
+          step = obj.lr / normD2;
           
           % Update weights
           W2 = W2 - step * D;

@@ -7,7 +7,7 @@ train_ratio = 0.8;
 seed = 42;
 
 % output folder
-output_folder = 'syntethic-datasets';
+output_folder = 'datasets/syntethic-datasets';
 if ~exist(output_folder, 'dir')
     mkdir(output_folder);
 end

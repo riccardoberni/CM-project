@@ -1,3 +1,0 @@
-
---- M1-A1 experiments on synthetic datasets ---
-==> File: dataset_N10000_d5.mat

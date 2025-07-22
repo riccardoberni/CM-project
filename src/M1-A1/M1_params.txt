@@ -1,8 +1,8 @@
-numUnits = 1000
-maxIter = 500000
-lambda = 1e-5
+numUnits = 500
+maxIter = 200000
+lambda = 1e-4
 beta = 0.3
 lr = 1e-3
-gs = 1
+gs = 0
 
 

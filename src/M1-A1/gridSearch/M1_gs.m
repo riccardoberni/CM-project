@@ -7,7 +7,7 @@ function M1_gs(lambda)
 
   % Hyper-parameters values
   betas = [0.3, 0.5, 0.7, 0.9];
-  lrs = [0.05, 1e-3, 1e-2];
+  lrs = [5e-2, 1e-3, 1e-2, 1e-1];
 
   bestParams = struct();
   bestScore = Inf;
@@ -52,7 +52,7 @@ function M1_gs(lambda)
         tic;
         net_sgd = net_sgd.fit(X, Y);
         trainTime_sgd = toc;
-    
+     
         predY_sgd = net_sgd.predict(X);
         residual_s = norm(predY_sgd - Y, 'fro');
         rel_error_s = residual_s / norm(Y, 'fro');

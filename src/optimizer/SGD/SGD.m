@@ -20,7 +20,7 @@ classdef SGD < Optimizer
       c = size(Y, 2);
       W2 = randn(n, c) * 1e-2; 
 
-      tol = 1e-3;
+      tol = 1e-2;
       D_prev = zeros(n, c);
      
       err_trace = zeros(obj.maxIter, 1);
@@ -40,7 +40,7 @@ classdef SGD < Optimizer
           D = obj.beta * G + (1 - obj.beta) * D_prev;
 
           % Step size (learning rate scaling)
-          normD2 = norm(D, 'fro') + 1e-8; % +1e8 avoids division by 0
+          normD2 = norm(D, 'fro') + 1e-8; % +1e-8 avoids division by 0
           step = obj.lr / normD2;
           
           % Update weights
@@ -51,12 +51,12 @@ classdef SGD < Optimizer
           err_trace(iter) = rel_err; % keep track of the error
           
           % Criterio di arresto: subgradiente piccolo
-          if rel_err < tol || norm(D, 'fro') < 1e-4
+          if rel_err < 1e-3 || norm(D, 'fro') < 1e-4
               break;
           end
 
           % Update memory
-          D_prev = D;       
+          D_prev = D;     
       end
       elapsed = toc;
       stats.iterations = iter;

@@ -1,0 +1,43 @@
+Best params: 
+  beta=3.00e-01
+  lr=1.00e-03
+
+--- M1-A1 experiments on synthetic datasets ---
+==> File: dataset_N100_d5.mat
+→ Sparsity di W2: 5.20%
+
+--- SGD ---
+Residual: 7.8603e-02
+Relative error: 7.8999e-03
+Training time: 9.6981e+00
+
+==> File: dataset_N100_d50.mat
+→ Sparsity di W2: 0.80%
+
+--- SGD ---
+Residual: 1.5503e-01
+Relative error: 1.5581e-02
+Training time: 7.1383e+00
+
+==> File: dataset_N100_d500.mat
+→ Sparsity di W2: 3.60%
+
+--- SGD ---
+Residual: 3.3782e+00
+Relative error: 3.3952e-01
+Training time: 7.4703e+00
+
+numUnits: 500
+maxIter: 500000
+lambda: 1.00e-04
+beta: 0.30
+lr: 0.00100
+
+=== RESULTS ===
+     N	   d	  Method	  Residual	  RelError	    W2Norm	    Time
+   100	   5	     SGD	    0.0786	   0.00790	    3.0667	  9.6981
+   100	   5	   LASSO	    0.0077	   0.00883	    1.0464	  0.0151
+   100	  50	     SGD	    0.1550	   0.01558	    4.4954	  7.1383
+   100	  50	   LASSO	    0.0005	   0.00222	    1.0165	  0.0035
+   100	 500	     SGD	    3.3782	   0.33952	    2.5959	  7.4703
+   100	 500	   LASSO	    0.0000	   0.00064	    0.7251	  0.0212

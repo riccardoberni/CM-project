@@ -78,6 +78,22 @@ for f = 1:length(files)
     [net_sgd, stats] = net_sgd.fit(X, Y);
     trainTime_sgd = toc;
 
+    W2 = net_sgd.W2;
+    % Soglia per definire "zero"
+    threshold = 1e-4;
+    
+    % Conta quanti elementi sono minori della soglia (in valore assoluto)
+    num_near_zero = sum(abs(W2(:)) < threshold);
+    
+    % Totale elementi
+    total_elements = numel(W2);
+    
+    % Percentuale di pesi quasi nulli
+    sparsity = num_near_zero / total_elements;
+    
+    fprintf("\n→ Sparsity di W2: %.2f%%\n", sparsity * 100);
+    fprintf(logFile, "\n→ Sparsity di W2: %.2f%%\n", sparsity * 100);
+
     predY_sgd = net_sgd.predict(X);
     residual_s = norm(predY_sgd - Y, 'fro');
     rel_error_s = residual_s / norm(Y, 'fro');
@@ -102,29 +118,27 @@ for f = 1:length(files)
     ylabel('Rel Error (log)');
     title(sprintf('SGD convergence for n=%d an d=%d', N , d));
     grid on;
-    % ---------------------------- LASSO ----------------------------
-    % net_lasso = ELM(inputSize, numUnits, outputSize, actFunc, laso_solv);
-    % tic;
-    % net_lasso = net_lasso.fit(X,Y);
-    % trainTime_lasso = toc;
-    % 
-    % predY_lasso = net_lasso.predict(X);
-    % residual_l = norm(predY_lasso - Y, 'fro');
-    % rel_error_l = residual_l / norm(Y, 'fro');
 
-    % fprintf("--- LASSO ---\n");
-    % fprintf("Residual: %.4e\n", residual_l);
-    % fprintf("Relative error: %.4e\n", rel_error_l);
-    % fprintf("Training time: %.4e\n", trainTime_lasso);
-    % fprintf(logFile,"--- LASSO ---\n");
-    % fprintf(logFile,"Residual: %.4e\n", residual_l);
-    % fprintf(logFile,"Relative error: %.4e\n", rel_error_l);
-    % fprintf(logFile,"Training time: %.4e\n", trainTime_lasso);
-    % 
-    % residual_lasso(end+1) = residual_l;
-    % residual_relerr_lasso(end+1) = rel_error_l;
-    % times_lasso(end+1) = trainTime_lasso;
-    % results = [results; {N, d,  'LASSO', residual_l, rel_error_l, norm(net_lasso.W2, 'fro'), trainTime_lasso}];
+    % === Metodo LASSO ===
+    tStart = tic;
+    
+    % lasso() restituisce una matrice W_lasso (colonne per ogni valore di lambda)
+    [W_lasso, Stats] = lasso(X, Y, 'Lambda', lambda, 'Standardize', false);
+    W_lasso = W_lasso(:, 1);  % prendiamo solo la soluzione corrispondente al lambda specificato
+    
+    tLasso = toc(tStart);
+    
+    % Predizione e metriche
+    Y_lasso = X * W_lasso;
+    residualLasso = norm(X * W_lasso - Y)^2;
+    relErrorLasso = norm(Y_lasso - Y) / norm(Y);
+    normLasso = norm(W_lasso);
+    sparsityLasso = 100 * sum(W_lasso == 0) / length(W_lasso);
+    
+    fprintf('→ Sparsity di W2 (LASSO): %.2f%%\n', sparsityLasso);
+    
+    % Aggiungi risultati alla tabella
+    results(end+1, :) = {N, d, 'LASSO', residualLasso, relErrorLasso, normLasso, tLasso};
 end
 
 save(fullfile('results', 'M1_results.mat'), ...
